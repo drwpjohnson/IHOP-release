@@ -25,10 +25,13 @@ this guards against; a crash is the easy case.
 
 ## Conventions you must not silently change
 
-- **Retention profile = accumulated solid phase at excision** (`rp = Y[3]/ti` in `Eng.run`). An earlier
-  injection-window *snapshot* convention (Johnson et al. 2018 eq. 4) is **retired** and must not be reintroduced.
-  `favorable_both_models.py` still carries it for the favorable-chemistry fits, for reasons recorded in
-  `Records/plateau_rs_decision.md` §3b — it is not a template for new fits.
+- **Retention profile = every colloid in the excised segment at the end of the run, attached AND in the pore
+  water** (`rp = Y.sum(0)/ti` in `Eng.run`: states c + w + g + a). The excised sediment is extracted with its
+  pore water, so the measurement counts mobile colloids too. Two earlier conventions are **retired** and must not
+  be reintroduced: the attached-only profile `rp = Y[3]/ti` (v1.0 of this deposit; corrected in v1.1, see
+  `Records/rp_mobile_inclusion.md`) and the injection-window *snapshot* of Johnson et al. 2018 eq. 4. Every
+  engine asserts mass balance (injected = eluted + everything still in the column); if that assert fires, the
+  RP or the effluent bookkeeping has been broken.
 - **r_s is pinned**, not fitted, to the favorable-condition anchor for the same medium / size class / velocity
   (`FAVFIT` in `unfav_master_fit.py`). New media or sizes need their own anchor or the Tufenkji–Elimelech
   fallback the script already provides.
@@ -36,8 +39,9 @@ this guards against; a crash is the easy case.
   the −6 log₁₀ BTEC floor, the `IS ≤ 1 mM` exclusion, and the **branch-aware RP-shape window** (`rp_branch`,
   `condition_branch`, `NIN_PEAKED`) are method choices with their reasons in `Records/`. Change them only
   deliberately, and write down why.
-- **v_ns = 0.05·v** is pinned. **k_r** is fitted but sits in a degeneracy with f_x; do not read meaning into
-  its per-column value (`Records/kr_trend_analysis.md`).
+- **v_ns = 0.05·v** is pinned. IHOP has **four fitted parameters**: α_s, α_m, f_x and **k_r**. k_r is necessary
+  in glass beads and nearly dispensable in quartz sand (Table SI-6); a per-column k_r on its 1e-9 /s lower bound
+  means "effectively zero", not a measured value (`Records/kr_trend_analysis.md`).
 
 ## Fitting other data
 

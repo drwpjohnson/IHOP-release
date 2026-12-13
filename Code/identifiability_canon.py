@@ -119,7 +119,8 @@ def fit_column(k, cols, meta, nin):
     def r4(p):
         return resid6([np.log10(kf), np.log10(max(1 - 10 ** p[0], 1e-12)), p[1], p[2],
                        np.log10(0.05), p[3]])
-    lo = [-3.3, -3.3, np.log10(1e-4), np.log10(1e-6)]
+    # 2026-11-02 (W.P.J.): bounds WIDENED -- alpha_m lower 10^-3.3 -> 1e-6, k_r lower 1e-6 -> 1e-9 /s, after five glass columns railed under the all-colloid RP (Records/rp_mobile_inclusion.md)
+    lo = [-3.3, -6.0, np.log10(1e-4), np.log10(1e-9)]
     hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(1.0), np.log10(.1)]
     best = None
     for s0 in ([-1.5, -1., np.log10(.005), krs], [-.5, -.3, np.log10(.02), krs],

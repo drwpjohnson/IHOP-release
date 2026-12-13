@@ -77,7 +77,11 @@ import openpyxl
 from openpyxl.styles import Font
 
 # engine, seed_rs, objective constants, CSV loader, sl/rp_branch/condition_branch, fit_col
+# 2026-11-02: hide this script's own CLI flags from unfav_master_fit's argparse during the exec, which
+# otherwise rejected --outdir / --studies outright (so neither flag could actually be used).
+import sys as _sys; _argv = _sys.argv; _sys.argv = _argv[:1]
 exec(open("unfav_master_fit.py").read().split("# ---- fit all unfavorable")[0])
+_sys.argv = _argv
 
 # The canonical five, in the HYDEQ main-text order (matched pairs first, 3 mM extreme last).
 # (label, medium, size_um, vel_mday, IS_mM).
@@ -100,8 +104,8 @@ SHEET = {"R": "gl_1.1um_4md_6mM", "V": "qu_1.1um_4md_6mM", "O": "gl_1.1um_4md_20
 # fixed distance in the log10 search coordinate. The first version of this script did the latter and
 # reported a_s as railed whenever a_s < ~4.5%, because p0 = log10(1-a_s) crowds the upper bound as
 # a_s -> 0 -- five false positives, including a_s = 0.0158 which is 158x its lower bound. (W.P.J.)
-BOUNDS_NAT = {"a_s": (1e-4, 1 - 10 ** -3.3), "a_m": (10 ** -3.3, 0.999), "f_x": (1e-4, 1.0),
-              "k_r": (1e-6, 0.1)}
+BOUNDS_NAT = {"a_s": (1e-4, 1 - 10 ** -3.3), "a_m": (1e-6, 0.999), "f_x": (1e-4, 1.0),
+              "k_r": (1e-9, 0.1)}
 
 
 def railed_nat(vals):
@@ -159,10 +163,11 @@ def fit_variant(k, nin, use_kr, extra_starts=()):
         return np.concatenate([rpx, shp, pl, tl, tsl])
 
     krs = np.log10(KR_MED[med])
-    lo = [-3.3, -3.3, np.log10(1e-4)]; hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(1.0)]
+    # 2026-11-02 (W.P.J.): bounds WIDENED -- alpha_m lower 10^-3.3 -> 1e-6, k_r lower 1e-6 -> 1e-9 /s, after five glass columns railed under the all-colloid RP (Records/rp_mobile_inclusion.md)
+    lo = [-3.3, -6.0, np.log10(1e-4)]; hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(1.0)]
     starts = [[-1.5, -1., np.log10(.005)], [-.5, -.3, np.log10(.02)], [-2.3, -1.5, np.log10(.001)]]
     if use_kr:      # exactly the bounds and starts of unfav_master_fit.fit_col
-        lo += [np.log10(1e-6)]; hi += [np.log10(.1)]
+        lo += [np.log10(1e-9)]; hi += [np.log10(.1)]
         for s, kv in zip(starts, (krs, krs, krs - 0.5)): s.append(kv)
     starts += [[float(np.clip(v, a, b)) for v, a, b in zip(s0, lo, hi)] for s0 in extra_starts]
     best = None

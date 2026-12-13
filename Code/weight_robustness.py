@@ -116,9 +116,13 @@ def sizeclass(s):
     return 1.1 if 0.9 <= s <= 1.15 else round(s, 2)
 
 
-FAVFIT = {("glass", 0.5, 4.0): 47.5, ("glass", 1.1, 4.0): 30.2, ("glass", 2.0, 8.0): 15.2,
-          ("glass", 1.1, 2.0): 49.9, ("glass", 1.1, 8.0): 29.6, ("quartz", 0.5, 8.0): 56.7,
-          ("quartz", 1.1, 2.0): 120.6, ("quartz", 1.1, 4.0): 62.3, ("quartz", 1.1, 8.0): 68.9}
+# FAVFIT updated 2026-11-02: favorable_both_models.py refit under the all-colloids-at-excision RP (Records/rp_mobile_inclusion.md).
+# Old -> new: gl0.5/4 47.5->45.8, gl1.1/4 30.2->30.1, gl1.1/2 49.9->49.7, gl1.1/8 29.6->29.2, qz0.5/8 56.7->55.0,
+# qz1.1/2 120.6->114.7, qz1.1/4 62.3->61.7, qz1.1/8 68.9->40.8 (r_s NOT identifiable on that column -- plateau_rs_decision.md s3b.1).
+# FAVFIT iterated 2026-11-02 (round 2, favorable refit with KR_MED pinned to the round-1 clean k_r constants): gl0.5/4 45.8->45.3, gl1.1/4 30.1->30.0, qz1.1/2 114.7->111.5, qz1.1/8 40.8->40.7; the rest unchanged.
+FAVFIT = {("glass", 0.5, 4.0): 45.3, ("glass", 1.1, 4.0): 30.0, ("glass", 2.0, 8.0): 15.2,
+          ("glass", 1.1, 2.0): 49.7, ("glass", 1.1, 8.0): 29.2, ("quartz", 0.5, 8.0): 55.0,
+          ("quartz", 1.1, 2.0): 111.5, ("quartz", 1.1, 4.0): 61.7, ("quartz", 1.1, 8.0): 40.7}
 SEED_CQL = {("glass", 0.2, 4.0): 49.0, ("glass", 0.1, 8.0): 62.4, ("glass", 0.2, 8.0): 39.1}
 
 
@@ -153,7 +157,14 @@ class Eng:
             if t < ti: Y[0, 0] += 1.
             Y[0, :] = lu.solve(Y[0, :]); Y[1, :] = lu.solve(Y[1, :])
         tp = (np.arange(nt) + 1) * s.dt / s.pv; x = (np.arange(90) + 0.5) * s.dx
-        return dict(tp=tp, C=np.maximum(C, 1e-300), x=x, rp=np.maximum(Y[3, :] / ti, 1e-300))
+        # ---- 2026-11-02 (W.P.J. & Noah): RP = ALL colloids in the excised column, c+w+g+a. ----
+        # The excised sediment is extracted WITH its pore water, so colloids still in the mobile
+        # states at 10 PV (mostly the crawl g, which moves only ~0.35 L in 7 PV of elution) are
+        # counted. The 2026-08-25 convention counted the attached state a only, which left up to 21%
+        # of retained mass out (glass). Records/rp_mobile_inclusion.md. Mass balance asserted below.
+        _inj=float(np.sum(((np.arange(nt)+1)*s.dt)<ti)); _mb=(_inj-C.sum()-Y.sum())/_inj
+        assert abs(_mb)<1e-8, f"mass balance fails: injected-eluted-retained = {_mb:.2e} of injected"
+        return dict(tp=tp, C=np.maximum(C, 1e-300), x=x, rp=np.maximum(Y.sum(0) / ti, 1e-300))
 
 
 def sl(x, y, nin=None):
@@ -254,7 +265,8 @@ def fit_col(k, cols, meta, nin, wt):
         tsl = W_TSLOPE * np.array([slm - sld if sld == sld else 0.])
         return np.concatenate([rpx, shp, pl, tl, tsl])
 
-    lo = [-3.3, -3.3, np.log10(1e-4), np.log10(1e-6)]
+    # 2026-11-02 (W.P.J.): bounds WIDENED -- alpha_m lower 10^-3.3 -> 1e-6, k_r lower 1e-6 -> 1e-9 /s, after five glass columns railed under the all-colloid RP (Records/rp_mobile_inclusion.md)
+    lo = [-3.3, -6.0, np.log10(1e-4), np.log10(1e-9)]
     hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(1.0), np.log10(.1)]
     best = None
     for s0 in [[-1.5, -1., np.log10(.005), krs],

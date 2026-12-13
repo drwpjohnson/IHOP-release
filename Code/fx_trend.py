@@ -29,7 +29,7 @@ branch-aware RP-shape inlet window, plateau_rs_decision.md s6).
               old one-sided k_r floor      n=16  fmax 0.0036  U* 0.52 kT  RMS 0.440   (superseded)
               same, Li.M removed by hand   n=15  fmax 0.0047  U* 0.77 kT  RMS 0.394   (superseded)
               f_x-identifiability  <== USED HERE
-                                           n=16  fmax 0.0060  U* 0.99 kT  RMS 0.439
+                                           n=16  fmax 0.0060  U* 0.99 kT  RMS 0.439  # superseded 2026-11-02 (attached-only RP era; Records/rp_mobile_inclusion.md)
               k_r-identifiability          n=13  fmax 0.0061  U* 1.20 kT  RMS 0.421
               k_r-identifiability, by cond n=10  fmax 0.0064  U* 1.35 kT  RMS 0.430
         RMS 0.39-0.48 throughout: the data do not choose between them.
@@ -198,13 +198,14 @@ def fit(k, fx_fixed=None, nin=None, kr_fixed=None):
         return np.concatenate([rpx, shp, pl, tl, tsl])
 
     if fx_fixed is not None:
-        lo = [-3.3, -3.3, np.log10(1e-6)]; hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(.1)]
+        # 2026-11-02 (W.P.J.): bounds WIDENED -- alpha_m lower 10^-3.3 -> 1e-6, k_r lower 1e-6 -> 1e-9 /s, after five glass columns railed under the all-colloid RP (Records/rp_mobile_inclusion.md)
+        lo = [-3.3, -6.0, np.log10(1e-9)]; hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(.1)]
         starts = [[-1.5, -1., krs], [-.5, -.3, krs], [-2.3, -1.5, krs - 0.5]]
     elif kr_fixed is not None:
-        lo = [-3.3, -3.3, np.log10(1e-4)]; hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(1.0)]
+        lo = [-3.3, -6.0, np.log10(1e-4)]; hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(1.0)]
         starts = [[-1.5, -1., np.log10(.005)], [-.5, -.3, np.log10(.02)], [-2.3, -1.5, np.log10(.001)]]
     else:
-        lo = [-3.3, -3.3, np.log10(1e-4), np.log10(1e-6)]
+        lo = [-3.3, -6.0, np.log10(1e-4), np.log10(1e-9)]
         hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(1.0), np.log10(.1)]
         starts = [[-1.5, -1., np.log10(.005), krs], [-.5, -.3, np.log10(.02), krs],
                   [-2.3, -1.5, np.log10(.001), krs - 0.5]]

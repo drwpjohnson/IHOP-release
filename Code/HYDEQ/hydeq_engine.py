@@ -43,6 +43,15 @@ challenged rather than discovered):
     measured depth range (x/d50 = 19.6 to 372.5), so the fitted k_str is an amplitude, not a
     separable rate.
 
+RETENTION PROFILE -- 2026-11-02 CORRECTION (W.P.J. & Noah; Records/rp_mobile_inclusion.md).
+  `rp` now counts EVERY colloid in the excised column at 10 PV -- solid AND mobile (pore-water)
+  states: Cf+Cs+S1+S2 here, c+w+g+a for IHOP. The sediment is extracted with its pore water, so
+  colloids still in a mobile state are in the measurement. Before 2026-11-02 `rp` was the solid
+  phase only; that left out up to 21% of retained mass on glass (IHOP crawl g; HYDEQ slow region Cs
+  up to 15%). The solid-only profile is still returned as `rp_solid` (HYDRUS's S, used by
+  hydrus_targets.py), and every run asserts mass balance (injected = eluted + all states, 1e-8).
+  Everything below about `rp` reads "solid phase"; that is the pre-2026-11-02 wording, kept as written.
+
 RETENTION PROFILE -- THREE CONVENTIONS ARE RETURNED. SETTLED 2026-08-24; canonical write-up is
 Records/plateau_rs_decision.md section 5.
   rp_snap : the INSTANTANEOUS deposition rate near the end of injection -- the Johnson 2018 eq (4)
@@ -279,13 +288,17 @@ class HydeqEngine:
         if S_end is None:                                    # injection ran past the window
             S_end = Y[2] + Y[3]; rate_end = np.zeros(NX)
         S_final = Y[2] + Y[3]                                # solid phase at END OF EXPERIMENT
+        N_final = Y.sum(0)                                   # ALL colloids in the column (solid + pore water)
+        _inj = float(np.sum(((np.arange(nt) + 1) * self.dt) < ti)); _mb = (_inj - C.sum() - Y.sum()) / _inj
+        assert abs(_mb) < 1e-8, f"mass balance fails: injected-eluted-retained = {_mb:.2e} of injected"
 
         tp = (np.arange(nt) + 1) * self.dt / self.pv
         m = (tp > 0.5 * INJPV) & (tp < INJPV)
         return dict(tp=tp,
                     C=np.maximum(C, 1e-300),
                     x=self.x,
-                    rp=np.maximum(S_final / ti, 1e-300),      # accumulated to EXCISION (10 PV)
+                    rp=np.maximum(N_final / ti, 1e-300),      # ALL colloids in column at EXCISION (10 PV) -- fit to this
+                    rp_solid=np.maximum(S_final / ti, 1e-300),  # solid phase only (HYDRUS S); pre-2026-11-02 `rp`
                     # Site-resolved solid phase at excision, added 2026-08-24 so the retained-mass
                     # split can be computed WITHOUT re-deriving it by hand. S1 is the reversible
                     # (detaching) site; S2 collects the second kinetic site AND straining, which are
@@ -329,10 +342,13 @@ class IhopReferenceEngine(HydeqEngine):
             if t < ti and t > 0.9 * ti:      # same capture window as unfav_master_fit.py
                 S_end = Y[3].copy()
                 rate_end = a_s * kf * Y[0] + kmw * Y[1] + kmg * Y[2]
+        _inj = float(np.sum(((np.arange(nt) + 1) * self.dt) < ti)); _mb = (_inj - C.sum() - Y.sum()) / _inj
+        assert abs(_mb) < 1e-8, f"mass balance fails: injected-eluted-retained = {_mb:.2e} of injected"
         tp = (np.arange(nt) + 1) * self.dt / self.pv
         m = (tp > 0.5 * INJPV) & (tp < INJPV)
         return dict(tp=tp, C=np.maximum(C, 1e-300), x=self.x,
-                    rp=np.maximum(Y[3] / ti, 1e-300),         # accumulated to EXCISION (10 PV)
+                    rp=np.maximum(Y.sum(0) / ti, 1e-300),     # ALL colloids c+w+g+a at EXCISION (10 PV), 2026-11-02
+                    rp_solid=np.maximum(Y[3] / ti, 1e-300),   # attached only (pre-2026-11-02 `rp`)
                     rp_inj=np.maximum(S_end / ti, 1e-300),    # to end of injection only -- diagnostics
                     rp_snap=np.maximum(rate_end, 1e-300),
                     plat=float(C[m].mean()))

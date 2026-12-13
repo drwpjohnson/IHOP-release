@@ -94,7 +94,9 @@ def main():
         # (Getting this wrong would hand Noah a target off by a factor of ti ~ 1.3e4 s, which would
         # look like a catastrophic model disagreement rather than a units slip.)
         ti = INJPV * eng.pv
-        rp = r["rp"]                                    # accumulated to excision, /s
+        rp = r["rp_solid"]                              # SOLID phase at excision, /s -- HYDRUS's S. Since 2026-11-02
+                                                        # r['rp'] also counts the pore-water colloids (the measured RP);
+                                                        # HYDRUS reports S separately from C, so the target stays solid-only.
         lS = d["logK"] + np.log10(np.maximum(rp / d["V_MS"], 1e-300))
         S_final = rp * ti                               # dimensionless: solid phase in C/C0 units
         # THE UNIT CHAIN, once, so nobody has to rediscover it (W.P.J., 2026-08-25):

@@ -16,7 +16,7 @@ curve' sheet for the anchored prediction curve (40 points).
 Its dashed reference lines read "glass k_r ~ 4.5e-05/s" and "quartz k_r ~ 2.1e-05/s" and its title
 reads "necessity +4.3% (glass)" -- these are the PRE-2026-08-25 accumulated-solid-phase-convention
 numbers (see kr_trend.py's own docstring audit trail). The CURRENT clean geomeans, from today's
-k_r_trend.xlsx, are glass 3.75e-05/s and quartz 1.82e-05/s (ratio 2.06x), and current necessity is
+k_r_trend.xlsx, are glass 3.75e-05/s and quartz 1.82e-05/s (ratio 2.06x), and current necessity is  # superseded 2026-11-02 (attached-only RP era; Records/rp_mobile_inclusion.md)
 +4.8% glass / +0.9% quartz. The 584x DLVO/Kramers size-swing number in the old title, by contrast,
 IS still current (this script reproduces 584x from today's data too) -- so not everything in the
 old image is wrong, just the two k_r reference constants and the necessity percentage. The biggest
@@ -44,7 +44,8 @@ from openpyxl.drawing.text import (RichTextProperties, Paragraph, ParagraphPrope
                                     CharacterProperties, Font as DrawFont, RegularTextRun)
 
 SRC = "../Manuscript/FigsExcelsUnfav/k_r_trend.xlsx"   # run from Code/
-OUTDIR = "../Manuscript/Figures"
+OUTDIR = "../Manuscript/FigsExcelsUnfav/figure_builders"   # 2026-12-06: was ../Manuscript/Figures; curated figures now live only in PUBS/WRRJohnsonetal2026-IHOP/Figures, so builders never write there
+import os as _os; _os.makedirs(OUTDIR, exist_ok=True)
 APTOS = "Aptos"
 
 GLASS4_COLOR = "1F77B4"   # matches kr_trend.py's own matplotlib colors exactly

@@ -13,8 +13,8 @@ for the glass/quartz clean geomeans (same source and same numbers as Figure 9's 
 ** FLAG, NOT SILENTLY FIXED: the embedded Figure 10 image (word/media/image16.png, rId26) carries
 the SAME staleness already documented for Figure 9 -- it is the companion panel from the same
 kr_trend.py run. Its dashed reference lines read glass ~4.5e-05/s, quartz ~2.1e-05/s (the
-pre-2026-08-25, pre-accum-convention numbers); today's clean geomeans are glass 3.75e-05/s, quartz
-1.82e-05/s. The three velocity-paired GROUPS and their qualitative story (glass 0.2 um and quartz
+pre-2026-08-25, pre-accum-convention numbers); today's clean geomeans are glass 3.75e-05/s, quartz  # superseded 2026-11-02 (attached-only RP era; Records/rp_mobile_inclusion.md)
+1.82e-05/s. The three velocity-paired GROUPS and their qualitative story (glass 0.2 um and quartz  # superseded 2026-11-02 (attached-only RP era; Records/rp_mobile_inclusion.md)
 0.5 um both k_r(8)>k_r(4); glass 0.5 um shows the same direction more strongly) are unchanged --
 only the two reference lines are out of date, exactly as for Figure 9. Not re-verified point-by-
 point here since the underlying per-column values are the same k_r_trend.xlsx rows Figure 9 already
@@ -38,7 +38,8 @@ from openpyxl.drawing.text import (RichTextProperties, Paragraph, ParagraphPrope
                                     CharacterProperties, Font as DrawFont, RegularTextRun)
 
 SRC = "../Manuscript/FigsExcelsUnfav/k_r_trend.xlsx"   # run from Code/
-OUTDIR = "../Manuscript/Figures"
+OUTDIR = "../Manuscript/FigsExcelsUnfav/figure_builders"   # 2026-12-06: was ../Manuscript/Figures; curated figures now live only in PUBS/WRRJohnsonetal2026-IHOP/Figures, so builders never write there
+import os as _os; _os.makedirs(OUTDIR, exist_ok=True)
 APTOS = "Aptos"
 
 PAL = ["E67E22", "16A085", "7B2D8B"]   # matches kr_trend.py's PAL[0:3] exactly, in sorted-group order

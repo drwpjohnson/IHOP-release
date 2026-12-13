@@ -1,5 +1,8 @@
 # HYDEQ — the conventional-model comparator: working record
 
+> **⚠ 2026-11-02:** the retention profile now counts pore-water colloids as well as the solid phase (HYDEQ `Cf+Cs+S1+S2`, IHOP `c+w+g+a`). Every HYDEQ and IHOP number below predates that and is superseded; the full set was refit — see `rp_mobile_inclusion.md`.
+
+
 *Started 2026-08-24 (W.P.J. + assistant). Executes the plan in `two_site_straining_plan.md`. HYDEQ = HYDRUS-EQuivalent: the standard colloid-transport toolkit (kinetic attachment with detachment, depth-dependent straining, Langmuir blocking, dual porosity) built as an explicit comparator for the interception-history model (IHOP / Serial-3). Code: `Code/HYDEQ/`.*
 
 > **⚠ BOUNDARY RULE — HYDEQ IS NOT IHOP.** Every parameter, fit, cost and conclusion in this file describes a model the program argues **against**. HYDEQ numbers must never be quoted as IHOP's, and the two must never be mixed in a table without the model named in the row. The code lives in its own directory and nothing in `Code/*.py` imports it. *(This rule exists because the two documented contamination incidents in this record set — the α₁/α₂ name collision (`overview.md` §3) and the retracted Happel-workbook route (`data_inventory.md` §0) — were both cases of a number from the wrong source being used as if it came from the right one.)*
@@ -220,7 +223,7 @@ Reproducer: `python3 hydeq_fit.py --canon --conv accum`. Five Li columns at 1.1 
 
 | structure | par | R glass 6 | V quartz 6 | O glass 20 | P quartz 20 | AE quartz 3 |
 |---|---|---|---|---|---|---|
-| **IHOP Serial-3** | 4 | 4.83 | **2.72** | 12.49 | **1.14** | **48.11** |
+| **IHOP Serial-3** | 4 | 4.83 | **2.72** | 12.49 | **1.14** | **48.11** |  *(superseded 2026-11-02 — attached-only RP; current values in Records/rp_mobile_inclusion.md)*
 | M1 one site | 1 | 445.71 | 363.19 | 350.09 | 59.65 | 622.78 |
 | M2 two site | 4 | 184.67 | 22.58 | 37.14 | 8.32 | 204.89 |
 | M3 straining | 4 | **1.23** | 24.56 | **6.78** | 8.53 | 206.53 |
@@ -331,7 +334,7 @@ Raised by W.P.J.: *"If there are 18 distinct conditions, and ten favorable exper
 ### Three weighting traps, all of which I fell into
 
 1. **Per‑column totals weight by replicate count.** Three columns at glass 0.2 µm/8 m/d against one at 0.1 µm/8 m/d — summing over columns triples the first condition. Aggregate per condition.
-2. **The set is 15 non‑peaking conditions to 3 peaked.** An unweighted total is ~83% decided by the class where the conventional structures win. **On the raw per‑column total Hydeq7 (7 par) beats IHOP, 609.0 to 777.1.** True of this column set, and the wrong summary. Report both.
+2. **The set is 15 non‑peaking conditions to 3 peaked.** An unweighted total is ~83% decided by the class where the conventional structures win. **On the raw per‑column total Hydeq7 (7 par) beats IHOP, 609.0 to 777.1.** True of this column set, and the wrong summary. Report both.  *(superseded 2026-11-02 — attached-only RP; current values in Records/rp_mobile_inclusion.md)*
 3. **Raw "correct branch" counts inherit the same imbalance.** Hydeq3 scores 22/29 while being *structurally incapable* of a peaked profile — right 22 times for no reason. MCC 0.00.
 
 ### Cost, per condition, branch‑balanced

@@ -90,8 +90,12 @@ def sizeclass(s): s=float(s); return 1.1 if 0.9<=s<=1.15 else round(s,2)
 # ---- fitted-favorable r_s /m (from the favorable-condition fits) by
 # (medium,sizeclass,vel). glass 1.1/4 was a mean(Tong AB 30.2, Li E 28.8) computed before Tong AB and Li E were
 # known to be the SAME experiment; now that Li E's corrected r_s (30.2) equals Tong AB's exactly, it's one value.
-FAVFIT={("glass",0.5,4.0):47.5,("glass",1.1,4.0):30.2,("glass",2.0,8.0):15.2,("glass",1.1,2.0):49.9,("glass",1.1,8.0):29.6,
-        ("quartz",0.5,8.0):56.7,("quartz",1.1,2.0):120.6,("quartz",1.1,4.0):62.3,("quartz",1.1,8.0):68.9}  # quartz 0.5/8 anchor = O favorable r_s (56.7 at corrected C0 8.2e6; ~unchanged from 56.9 -- r_s set by RP slope, C0-independent)
+# FAVFIT updated 2026-11-02: favorable_both_models.py refit under the all-colloids-at-excision RP (Records/rp_mobile_inclusion.md).
+# Old -> new: gl0.5/4 47.5->45.8, gl1.1/4 30.2->30.1, gl1.1/2 49.9->49.7, gl1.1/8 29.6->29.2, qz0.5/8 56.7->55.0,
+# qz1.1/2 120.6->114.7, qz1.1/4 62.3->61.7, qz1.1/8 68.9->40.8 (r_s NOT identifiable on that column -- plateau_rs_decision.md s3b.1).
+# FAVFIT iterated 2026-11-02 (round 2, favorable refit with KR_MED pinned to the round-1 clean k_r constants): gl0.5/4 45.8->45.3, gl1.1/4 30.1->30.0, qz1.1/2 114.7->111.5, qz1.1/8 40.8->40.7; the rest unchanged.
+FAVFIT={("glass",0.5,4.0):45.3,("glass",1.1,4.0):30.0,("glass",2.0,8.0):15.2,("glass",1.1,2.0):49.7,("glass",1.1,8.0):29.2,
+        ("quartz",0.5,8.0):55.0,("quartz",1.1,2.0):111.5,("quartz",1.1,4.0):61.7,("quartz",1.1,8.0):40.7}  # quartz 0.5/8 anchor = O favorable r_s (56.7 at corrected C0 8.2e6; ~unchanged from 56.9 -- r_s set by RP slope, C0-independent)
 SEED_CQL={("glass",0.2,4.0):49.0,("glass",0.1,8.0):62.4,("glass",0.2,8.0):39.1}  # favorable RP-slope seed, c<QL (no full fit)
 def seed_rs(med,size,vel):
     k=(med,sizeclass(size),vel)
@@ -130,8 +134,15 @@ class Eng:
         #   only large shifts are f_x (2.6 dex) and k_r (3.8 dex) on Li.M, whose cost is unchanged
         #   to 2 dp -- that is the known {f_x, v_ns, k_r} degeneracy on a column whose k_r rails,
         #   not a real change.
-        rp=(Y[3,:]/ti);m=(tp>0.5*INJPV)&(tp<INJPV)
-        return dict(tp=tp,C=np.maximum(C,1e-300),x=x,rp=np.maximum(rp,1e-300),plat=float(C[m].mean()))
+        # ---- 2026-11-02 (W.P.J. & Noah): RP = ALL colloids in the excised column, c+w+g+a. ----
+        # The excised sediment is extracted WITH its pore water, so colloids still in the mobile
+        # states at 10 PV (mostly the crawl g, which moves only ~0.35 L in 7 PV of elution) are
+        # counted. The 2026-08-25 convention counted the attached state a only, which left up to 21%
+        # of retained mass out (glass). Records/rp_mobile_inclusion.md. Mass balance asserted below.
+        _inj=float(np.sum(((np.arange(nt)+1)*s.dt)<ti)); _mb=(_inj-C.sum()-Y.sum())/_inj
+        assert abs(_mb)<1e-8, f"mass balance fails: injected-eluted-retained = {_mb:.2e} of injected"
+        rp=(Y.sum(0)/ti);m=(tp>0.5*INJPV)&(tp<INJPV)   # was Y[3,:]/ti (attached only) -- RETIRED 2026-11-02
+        return dict(tp=tp,C=np.maximum(C,1e-300),x=x,rp=np.maximum(rp,1e-300),rp_att=np.maximum(Y[3,:]/ti,1e-300),plat=float(C[m].mean()))
 NIN_PEAKED=args.nin_peaked  # inlet points used to SCORE a peaked profile (default 4) -- see Records/plateau_rs_decision.md s6
 def sl(x,y,nin=None):
     """Inlet and outlet RP log-slopes.  nin=None -> the historical half-split (non-peaking profiles).
@@ -215,7 +226,8 @@ def fit_col(k,nin_override='auto'):
         tl=W_TAIL*(np.log10(np.maximum(np.interp(pv[tm],r['tp'],r['C']),1e-6))-lc[tm]) if tm.sum() else np.array([0.])
         slm=ts(r['tp'],np.log10(np.maximum(r['C'],1e-6)));tsl=W_TSLOPE*np.array([slm-sld if sld==sld else 0.])
         return np.concatenate([rpx,shp,pl,tl,tsl])
-    lo=[-3.3,-3.3,np.log10(1e-4),np.log10(1e-6)];hi=[np.log10(1-1e-4),np.log10(.999),np.log10(1.0),np.log10(.1)]
+    # 2026-11-02 (W.P.J.): bounds WIDENED -- alpha_m lower 10^-3.3 -> 1e-6, k_r lower 1e-6 -> 1e-9 /s, after five glass columns railed under the all-colloid RP (Records/rp_mobile_inclusion.md)
+    lo=[-3.3,-6.0,np.log10(1e-4),np.log10(1e-9)];hi=[np.log10(1-1e-4),np.log10(.999),np.log10(1.0),np.log10(.1)]
     best=None
     for s0 in [[-1.5,-1.,np.log10(.005),krs],[-.5,-.3,np.log10(.02),krs],[-2.3,-1.5,np.log10(.001),krs-0.5]]:
         rr=least_squares(resid,s0,bounds=(lo,hi),max_nfev=80)
@@ -291,7 +303,7 @@ if CHECK is not None:
     for k in CHECK:
         d=res.get(k); m=ref.get((k[0],k[2]))
         if d is None or m is None: print(f"  {k[0]}.{k[2]}: MISSING ({'fit' if d is None else 'master row'})"); bad+=1; continue
-        dex=lambda a,b: abs(np.log10(max(round(a,4),1e-300))-np.log10(max(b,1e-300)))   # master stores 4 dp; compare at that precision
+        dex=lambda a,b: abs(np.log10(max(float(f"{a:.4g}"),1e-300))-np.log10(max(b,1e-300)))   # master stores 4 dp (a_s) / 4 sig. fig. (a_m, f_x, since 2026-11-02)
         rows_=[("alpha_s",d['a_s'],m['alpha_s'],dex(d['a_s'],m['alpha_s']),TOL_DEX,"dex"),
                ("alpha_m",d['a_m'],m['alpha_m'],dex(d['a_m'],m['alpha_m']),TOL_DEX,"dex"),
                ("f_x",d['fx'],m['f_x'],dex(d['fx'],m['f_x']),TOL_DEX,"dex"),
@@ -324,7 +336,8 @@ for key in sorted(byrow, key=lambda t:(t[1],t[2],t[3],(t[4] or 0),t[0])):
     letters="/".join(k[2] for k in ks)
     rsv=res[ks[0]]['rs_seed']; ssrc=res[ks[0]]['seed_src']; rstxt=f"{rsv:.1f}{'*' if ssrc=='TE' else ''}"
     vals=[src,letters,med,sz,(IS if IS is not None else ""),vel,rstxt,round(mean('a_s'),4),
-          round(mean('a_m'),3),round(mean('fx'),4),float(f"{mean('kr_s'):.3e}"),
+          float(f"{mean('a_m'):.4g}"),float(f"{mean('fx'):.4g}"),   # 2026-11-02: 4 significant figures -- with the widened bounds alpha_m can fall below 1e-4, which fixed-dp rounding stored as 0
+float(f"{mean('kr_s'):.3e}"),
           res[ks[0]]['cond_branch'],(res[ks[0]]['nin'] or 'half')]
     for j,v in enumerate(vals,1): ms.cell(rr,j,v)
     rr+=1
@@ -337,8 +350,8 @@ hdr(pc,1,["study","column","medium","size (um)","IS (mM)","v (m/day)","r_s (/m, 
 prr=2
 for key,k in sorted(percol, key=lambda t:(t[0][1],t[0][2],t[0][3],(t[0][4] or 0),t[0][0],t[1][2])):
     src,med,sz,vel,IS=key; d=res[k]
-    row=[src,k[2],med,sz,(IS if IS is not None else ""),vel,round(d['rs'],1),d['seed_src'],round(d['a_s'],4),round(d['a_m'],4),
-         round(d['fx'],4),float(f"{d['kr_s']:.3e}"),round(d['rpRMS'],3),round(d['btRMS'],3),
+    row=[src,k[2],med,sz,(IS if IS is not None else ""),vel,round(d['rs'],1),d['seed_src'],round(d['a_s'],4),float(f"{d['a_m']:.4g}"),
+         float(f"{d['fx']:.4g}"),float(f"{d['kr_s']:.3e}"),round(d['rpRMS'],3),round(d['btRMS'],3),
          d['branch'],d['cond_branch'],(d['nin'] or 'half')]
     for j,v in enumerate(row,1): pc.cell(prr,j,v)
     prr+=1

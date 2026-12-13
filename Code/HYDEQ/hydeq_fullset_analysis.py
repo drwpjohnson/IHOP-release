@@ -13,7 +13,7 @@ and writes hydeq_fullset_stats.json + a printed summary. Nothing is refitted her
 2. THE SET IS 15 NON-PEAKING CONDITIONS TO 3 PEAKED. An unweighted total is ~83% decided by the
    class where conventional structures win, so it reports the sampling, not the physics. Report the
    two branch medians separately and, if one number is wanted, the MACRO mean of the two.
-   ** On the raw per-column total, Hydeq7 (7 par) BEATS IHOP: 609.0 vs 777.1. That is a true
+   ** On the raw per-column total, Hydeq7 (7 par) BEATS IHOP: 609.0 vs 777.1. That is a true  # superseded 2026-11-02 (attached-only RP era; Records/rp_mobile_inclusion.md)
    statement about this column set and it must be reported, not buried. It is also the wrong
    summary, for the reason above. Print both. **
 

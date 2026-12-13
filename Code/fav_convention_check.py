@@ -128,7 +128,7 @@ class Eng:
             if t < ti and t > 0.9 * ti: Yst = Y.copy()
         tp = (np.arange(nt) + 1) * s.dt / s.pv; x = (np.arange(90) + 0.5) * s.dx
         rp_snap = a_s * kf * Yst[0, :] + kmw * Yst[1, :] + kmg * Yst[2, :]   # RETIRED convention
-        rp_acc = Y[3, :] / ti                                               # accumulated at excision
+        rp_acc = Y.sum(0) / ti        # ALL colloids in the column at excision, c+w+g+a (2026-11-02; was Y[3] only)
         return dict(tp=tp, C=np.maximum(C, 1e-300), x=x,
                     snap=np.maximum(rp_snap, 1e-300), acc=np.maximum(rp_acc, 1e-300))
 

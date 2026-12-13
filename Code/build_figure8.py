@@ -34,7 +34,8 @@ from openpyxl.drawing.text import (RichTextProperties, Paragraph, ParagraphPrope
                                     CharacterProperties, Font as DrawFont, RegularTextRun)
 
 SRC = "../Manuscript/FigsExcelsUnfav/fx_trend.xlsx"   # run from Code/
-OUTDIR = "../Manuscript/Figures"
+OUTDIR = "../Manuscript/FigsExcelsUnfav/figure_builders"   # 2026-12-06: was ../Manuscript/Figures; curated figures now live only in PUBS/WRRJohnsonetal2026-IHOP/Figures, so builders never write there
+import os as _os; _os.makedirs(OUTDIR, exist_ok=True)
 APTOS = "Aptos"
 
 GLASS_COLOR = "1F77B4"   # matches build_figure7.py / alpha_trends.py convention

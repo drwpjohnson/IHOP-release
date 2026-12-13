@@ -8,9 +8,15 @@ RP-only columns keep k_f-only. Writes Favorable_data_and_sim.xlsx (per-column BT
 curves) with a leading 'Favorable fits' summary sheet, plus favorable_MI_table.json.
 Weights: RP level W_RP=6, RP two-segment slope W_SH=2.5, BTEC W_BT=3.
 
+** 2026-11-02 UPDATE (W.P.J.): staleness (A) below is RESOLVED. The RP is now the accumulated count of
+ALL colloids in the excised column at 10 PV (c+w+g+a, pore water included) -- the same convention as
+unfav_master_fit.py after the 2026-11-02 mobile-colloid fix (Records/rp_mobile_inclusion.md). (B) is RESOLVED
+too: KR_MED was iterated once (W.P.J., 2026-11-02) to the round-1 clean constants. The text
+below is kept as the audit trail of the 2026-08-25/26 state. **
+
 ** TWO KNOWN STALENESSES, 2026-08-25. Read before re-running or quoting these fits. **
 
-(A) RP CONVENTION. This script still builds its retention profile as the eq (4) END-OF-INJECTION RATE
+(A) RP CONVENTION [RESOLVED 2026-11-02 -- see above]. This script still builds its retention profile as the eq (4) END-OF-INJECTION RATE
     SNAPSHOT (see `Yst` in Eng.run and the note written into each sheet at row 10). That convention was
     RETIRED as invalid on 2026-08-25 for the unfavorable master: the columns are excised at 10 PV after
     ~7.0 PV of elution, so the observable is the ACCUMULATED solid phase, and the snapshot ignores 70%
@@ -53,7 +59,7 @@ REV,T0,Vref=22.801836559387397,3.58,0.1667; INJPV=T0/(L/Vref)
 # described as "independent" of the unfavorable fits, and re-running this script with the current
 # constants would make the favorable fits disagree with the published unfavorable alphas. See
 # Records/plateau_rs_decision.md section 3b and Records/kr_trend_analysis.md.
-KR_MED={"glass":5.58e-5,"quartz":1.87e-5}   # PINNED; superseded by 3.75e-5 / 1.82e-5, deliberately not updated
+KR_MED={"glass":1.257e-05,"quartz":8.909e-06}   # PINNED. 2026-11-02 (W.P.J.: "Iterate"): one r_s<->k_r iteration -- the clean per-medium constants from kr_trend.py under the all-colloid RP with widened bounds (round 1). Was 5.58e-5 / 1.87e-5.
 W_RP,W_SH,W_BT=6.0,2.5,3.0
 # Two favorable Tong columns have NO C0 in the sheet; use the RP-implied (mass-balance-closing) C0 (W.P.J. approved, 2026-08-20).
 C0_OVERRIDE={("Glass Tong","CS"):1.157e6,("Quartz Tong","O"):8.2e6}  # O: same run as unfav twin R -> C0=8.2e6 (was 5.762e6; 2026-08-23)
@@ -119,10 +125,12 @@ class Eng:
             Y[0,:]=lu.solve(Y[0,:]);Y[1,:]=lu.solve(Y[1,:])
             if t<ti and t>0.9*ti:Yst=Y.copy()
         tp=(np.arange(nt)+1)*s.dt/s.pv;x=(np.arange(90)+0.5)*s.dx
-        # ** RETIRED CONVENTION -- see staleness (A) in the module docstring. The unfavorable master
-        #    now uses rp = Y[3,:]/ti (accumulated solid phase at excision). This line is the eq (4)
-        #    injection-window RATE snapshot and is kept only so the favorable fits stay reproducible as shipped.
-        rp=a_s*kf*Yst[0,:]+kmw*Yst[1,:]+kmg*Yst[2,:]
+        # 2026-11-02 (W.P.J.): favorable moved to the SAME convention as the unfavorable master --
+        # ALL colloids in the excised column (c+w+g+a) at 10 PV. Replaces the retired eq (4) snapshot:
+        #   rp=a_s*kf*Yst[0,:]+kmw*Yst[1,:]+kmg*Yst[2,:]      # <-- RETIRED
+        _inj=float(np.sum(((np.arange(nt)+1)*s.dt)<ti)); _mb=(_inj-C.sum()-Y.sum())/_inj
+        assert abs(_mb)<1e-8, f"mass balance fails: injected-eluted-retained = {_mb:.2e} of injected"
+        rp=Y.sum(0)/ti
         return dict(tp=tp,C=np.maximum(C,1e-300),x=x,rp=np.maximum(rp,1e-300))
 COLS=[("Glass Tong","L","tong","glass",0.5,4,50),("Glass Tong","AB","tong","glass",1.0,4,50),
  ("Glass Tong","B","tong","glass",0.2,4,50),("Glass Tong","AU","tong","glass",0.1,8,50),
@@ -199,7 +207,7 @@ for tab,letter,layout,med,size,vel,IS in COLS:
                     f"tailRMS={fit['tailRMS']}, rpRMS={fit['rpRMS']:.3f}"))
     else:
         put(ws,9,1,"Model 2 - n/a (needs BTEC>=3 & RP>=3 & known C0; k_f-only reported).")
-    put(ws,10,1,"numerics: expm reaction + upwind advection + implicit dispersion (Pe=150), 90 cells; RP=end-of-injection snapshot (RETIRED convention -- see the module docstring).")
+    put(ws,10,1,"numerics: expm reaction + upwind advection + implicit dispersion (Pe=150), 90 cells; RP=ALL colloids in the column at excision (10 PV), c+w+g+a, pore water included (2026-11-02).")
     r=12; put(ws,r,1,"BREAKTHROUGH-ELUTION CURVE (BTEC)",True);r+=1
     put(ws,r,1,"PV",True);put(ws,r,2,"LOG(C/Co) data",True);put(ws,r,3,"model 1: k_f only",True);put(ws,r,4,"model 2: full",True);r+=1
     if len(bt)>=1:

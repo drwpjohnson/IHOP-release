@@ -4,7 +4,23 @@
 
 **Fit setup (current):** Serial‑3 with r_s **fixed** at the favorable interception anchor; α_s / α_m / f_x / **k_r free per column**; v_ns 5%; BTEC floored at −6; IS ≤ 1 mM dropped. k_r here is the crawl→wall release (reentrainment) rate, in /s.
 
-> ## ⚠ HEADLINE NUMBERS, CURRENT AS OF 2026‑08‑25 — read this before quoting anything below
+> ## ✅ CURRENT AS OF 2026‑11‑03 — the all‑colloid RP refit (`rp_mobile_inclusion.md`). Supersedes every number and the headline conclusion below.
+>
+> The 2026‑11‑02 fix counts the pore‑water colloids (c, w, g) in the RP at excision, and the refit widened the k_r lower bound to 1e‑9 /s. **The 08‑25 conclusion "k_r is a per‑medium constant with no size / IS / velocity dependence" no longer holds.** Current values (`k_r_trend.xlsx`, `nokr_all_costs.csv`, Table SI‑6):
+>
+> | quantity | CURRENT (11‑03) |
+> |---|---|
+> | floor hits (k_r → 1e‑9, effectively zero) | glass Tong.BN (0.2 µm 8 m/d), Tong.CI, CO (2 µm 8 m/d 20 mM), CV (2 µm 8 m/d 50 mM); quartz Li.M (1.1 µm 20 mM) |
+> | clean geomean (floor hits excluded) | glass **1.257×10⁻⁵ /s** (n = 14), quartz **8.909×10⁻⁶ /s** (n = 10), ratio **1.41×** |
+> | necessity, pin to the all‑column geomean | glass **+47.4%** (244.0 → 359.5, pin 4.239e‑6), quartz **+3.6%** (391.2 → 405.5, pin 1.085e‑5) |
+> | removal (k_r = 0, all 29 columns, `nokr_all_columns.py`) | glass **+61.1%** (244.0 → 393.0), quartz **+6.8%** (391.2 → 418.0) |
+> | size | k_r decreases with size, Spearman ρ = −0.56, p < 0.01 (Figure SI‑5); all three 2‑µm columns go to the floor. Sign holds in all 7 weight variants (`weight_robustness.md`). |
+> | velocity | k_r(8 m/d) > k_r(4 m/d) in all three matched groups, 2.3–4.2× (glass 0.2 µm 2.97e‑5 → 9.19e‑5 with BN excluded; glass 0.5 µm 6.34e‑5 → 1.44e‑4; quartz 0.5 µm 50 mM 4.37e‑5 → 1.83e‑4) (Figure SI‑6). Still one column at 4 m/d per group — "suggestive". |
+> | Kramers comparison | predicted range ~600× over 0.1–2 µm vs fitted ~23× (glass) / ~33× (quartz) excluding floor hits — same direction, far shallower |
+>
+> **Paper reading (W.P.J., 2026‑11‑02/03):** IHOP is a **four‑parameter** model (α_s, α_m, f_x, k_r); k_r is necessary in glass, nearly dispensable in quartz; the velocity rise supports the RFSP (rear‑stagnation expulsion) reading below. **Figure names:** the "Figures 9 and 10" of this record are now **Figures SI‑5 and SI‑6**; SI‑6 omits Tong.BN (floor hit) and its 8 m/d geomean is the BE/BH geomean.
+
+> ## ⚠ HEADLINE NUMBERS AS OF 2026‑08‑25 — *(superseded 2026‑11‑03 by the block above; attached‑only RP)*
 >
 > The **accumulated‑profile refit** and the **two‑sided identifiability filter** (both 2026‑08‑25) moved every constant in this record. The current values, derived from `k_r_trend.xlsx` by `Code/check_consistency.py`:
 >
@@ -18,7 +34,7 @@
 >
 > Two changes did this. (i) The exclusion rule is no longer a **floor test** (`k_r ≤ 1.5×10⁻⁶`) but a **two‑sided pinning‑penalty test** (`PEN ≥ 1%`): a column whose cost barely moves when k_r is pinned carries no information about k_r and cannot vote on its value, whether its k_r railed *down* or flew *up*. Under accum, Li.M's k_r stopped railing at 10⁻⁶ and flew to 5.6×10⁻³ at unchanged cost — invisible to a floor test. The new filter excludes 9 of 29 columns rather than 2, which is why every n below is smaller. (ii) The retention profile is now the **accumulated solid phase at excision**, not the eq (4) injection‑window snapshot.
 >
-> **The conclusions are unchanged**: k_r is a per‑medium constant, the medium offset is ~2×, quartz sits below glass, and no size / IS / velocity dependence is resolvable. Only the digits moved. The sections below are kept because they record *why* each correction was made and what it cost.
+> *(superseded 2026‑11‑03 — see top block)* **The conclusions were unchanged at 08‑25**: k_r is a per‑medium constant, the medium offset is ~2×, quartz sits below glass, and no size / IS / velocity dependence is resolvable. Only the digits moved. The sections below are kept because they record *why* each correction was made and what it cost.
 
 > **NUMBERS REVISED 2026‑08‑24 (W.P.J.).** Everything below is on the **corrected objective**: mean‑log plateau target (PV 1.2–4, ±0.25 dex, W_PLAT = 20) replacing the superseded dead‑zone band, plus the branch‑aware RP‑shape inlet window (`plateau_rs_decision.md` §6). `kr_trend.py` had been running the dead‑zone while `unfav_master_fit.py` ran the mean‑log target, so this record and the script's own docstring had drifted apart and disagreed with each other — which is how the drift was caught. The stale sets were: this record +4.2% / +1.9%, 4.5e‑5 / 1.45e‑5, 3.1×; the docstring +4.3% / +0.5%, 4.5e‑5 / 2.0e‑5, 2.3×. **Neither is reproducible.** Both are replaced below by numbers re‑run on all 29 columns and cross‑checked by an independent reimplementation (`kr_check.py`) that agreed to every printed digit.
 
@@ -95,5 +111,5 @@ The per‑medium constants are **not** an endpoint: `favorable_both_models.py` M
 - **Floor‑hits.** Glass 0.5 µm/50 mM (U) and quartz 1.1 µm/20 mM (M) pin at the 10⁻⁶ lower bound; glass 1.1 µm/50 mM (L) is near it at 4.1×10⁻⁶ but above the 1.5×10⁻⁶ exclusion threshold and is kept. So the high‑IS drop is partly a bound artifact, and the fair constants exclude U and M — one per medium, symmetrically.
 - **Quartz's small penalty (+0.9% current, +0.8% as first written) is not strong evidence of flatness on its own.** Eleven quartz columns span a narrower size range (0.5 and 1.1 µm only) than the glass set, so a small penalty there partly reflects a short lever arm. The size refutation rests on glass, which spans 0.1–2.0 µm.
 - **Velocity underpowered.** Two size groups, single 4 m/d columns — the velocity hint needs more 4 m/d data before it can be claimed.
-- **The necessity penalty is small in absolute terms** (**+1.7%** on the canonical five; **+4.8%/+0.9%** on the full glass/quartz sets — all current). k_r earns its place by *what* it buys — the elution tail, which nothing else in the model can produce — not by how much it lowers the cost. Any claim phrased as "k_r substantially improves the fit" is wrong.
+- **The necessity penalty is small in absolute terms** (**+1.7%** on the canonical five; **+4.8%/+0.9%** on the full glass/quartz sets — all current). k_r earns its place by *what* it buys — the elution tail, which nothing else in the model can produce — not by how much it lowers the cost. Any claim phrased as "k_r substantially improves the fit" is wrong.  *(superseded 2026-11-02 — attached-only RP; current values in Records/rp_mobile_inclusion.md)*
 - k_r is in the {f_x, v_ns, k_r} collinear cluster; with v_ns pinned and f_x free, the per‑column k_r is noisier than the constant it averages to (~a decade of scatter), which is exactly why the constant + necessity test, not the individual values, carry the claim.

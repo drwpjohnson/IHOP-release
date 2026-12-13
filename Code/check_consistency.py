@@ -68,17 +68,17 @@ CLAIMS = [
     # 08-24 headline values and have no other live role.
     dict(key="kr_glass", label="k_r constant, glass (/s)", unit="",
          derive=("xlsx", "k_r_trend.xlsx", "reference constants", 6, 2),
-         fmt="{:.3e}", stale=[r"4\.46e-0?5"]),
+         fmt="{:.3e}", stale=[r"4\.46e-0?5", r"3\.75e-0?5", r"2\.00e-0?5"]),   # 3.75e-5: pre-2026-11-02 (attached-only RP)
     dict(key="kr_quartz", label="k_r constant, quartz (/s)", unit="",
          derive=("xlsx", "k_r_trend.xlsx", "reference constants", 8, 2),
-         fmt="{:.3e}", stale=[r"2\.09e-0?5"]),
+         fmt="{:.3e}", stale=[r"2\.09e-0?5", r"1\.82e-0?5"]),   # 1.97e-5 (round-1 2026-11-02) NOT listed: collides with older historical uses   # 1.82e-5: pre-2026-11-02
     dict(key="kr_ratio", label="k_r glass/quartz ratio", unit="x",
          derive=("xlsx", "k_r_trend.xlsx", "reference constants", 9, 2),
          # NOTE r"3\.1\s*(x|×)" was tried and REMOVED: it collided with an unrelated "IHOP advantage
          # 3.1x" and with a 3.1x column in the working record. A stale-value regex that fires on a
          # different quantity trains the reader to ignore the checker, which is the one failure
          # mode it cannot survive. Anchor the collision-prone ones to the word "ratio".
-         fmt="{:.2f}", stale=[r"2\.13\s*(x|×)", r"2\.81\s*(x|×)", r"ratio\D{0,8}3\.1\s*(x|×)"]),
+         fmt="{:.2f}", stale=[r"2\.13\s*(x|×)", r"2\.81\s*(x|×)", r"ratio\D{0,8}3\.1\s*(x|×)", r"2\.06\s*(x|×)"]),   # 1.02x (round-1) NOT listed: collides with unrelated 1.02x ratios
     dict(key="fx_fmax", label="f_x closure f_max", unit="",
          derive=("xlsx", "fx_trend.xlsx", "f_x(Usec) closure", 6, 3),
          # 0.0036 is ANCHORED, for the same reason the k_r ratio literals are (see the note above):
@@ -90,11 +90,11 @@ CLAIMS = [
          fmt="{:.4f}", stale=[r"0\.0047", r"f_?max\D{0,20}0\.0036"]),
     dict(key="fx_ustar", label="f_x closure U* (kT)  [report as a RANGE]", unit="kT",
          derive=("xlsx", "fx_trend.xlsx", "f_x(Usec) closure", 6, 4),
-         fmt="{:.2f}", stale=[r"0\.80\s*kT", r"0\.52\s*kT", r"U\\?\*\s*=\s*0\.8\b"]),
+         fmt="{:.2f}", stale=[r"0\.80\s*kT", r"0\.52\s*kT", r"U\\?\*\s*=\s*0\.8\b", r"U\\?\*\s*=?\s*0\.99\s*kT", r"U\\?\*\s*=?\s*1\.11\s*kT"]),
     dict(key="t3_median", label="fit-quality median", unit="",
          derive=("json_expr", "table3_rows.json",
                  lambda d: __import__("statistics").median(r["total"] for r in d["rows"])),
-         fmt="{:.2f}", stale=[r"median\s+12\.42", r"12\.42"]),
+         fmt="{:.2f}", stale=[r"median\s+12\.42", r"12\.42", r"12\.49"]),
     dict(key="ihop_rms_worst", label="IHOP worst RP RMS, full set (log10)", unit="",
          derive=("json_expr", "hydeq_fullset_stats.json",
                  lambda d: d["structures"]["IHOP"]["rms_worst"]),
@@ -102,11 +102,11 @@ CLAIMS = [
     dict(key="ihop_col_total", label="IHOP per-column total cost, full set", unit="",
          derive=("json_expr", "hydeq_fullset_stats.json",
                  lambda d: d["structures"]["IHOP"]["col_total"]),
-         fmt="{:.1f}", stale=[]),
+         fmt="{:.1f}", stale=[r"777\.1", r"647\.6"]),
     dict(key="h7_col_total", label="Hydeq7 per-column total cost, full set", unit="",
          derive=("json_expr", "hydeq_fullset_stats.json",
                  lambda d: d["structures"]["M7_all"]["col_total"]),
-         fmt="{:.1f}", stale=[]),
+         fmt="{:.1f}", stale=[r"609\.0\b"]),
     dict(key="eq15", label="eq-15 margin: columns on the correct side", unit="",
          derive=("json_expr", "hydeq_fullset_stats.json",
                  lambda d: d["eq15"]["correct"]),
@@ -123,7 +123,7 @@ CLAIMS = [
          fmt="{:.0f}", stale=[]),
     dict(key="kr_excess", label="k_r removal, total excess cost (%)", unit="%",
          derive=("json_expr", "canon_nokr_stats.json", lambda d: d["total_excess_pct"]),
-         fmt="{:+.1f}", stale=[r"\+2\.5\s*%"]),
+         fmt="{:+.1f}", stale=[r"\+2\.5\s*%", r"\+1\.7\s*%", r"\+23\.0\s*%"]),
 ]
 
 # A hit is EXCUSED when it is plainly part of an audit trail. Three mechanisms:
@@ -163,7 +163,13 @@ FROZEN_FILE = re.compile(r"DATED SNAPSHOT|FROZEN REPRODUCER|numbers are those of
 FROZEN_SCAN_LINES = 25
 
 SKIP_DIRS = {"archive", "__pycache__", ".git", "deliver", "baseline", "updated", "boxcheck",
-             "boxverify", "r2", "Data"}
+             "boxverify", "r2", "Data",
+             # 2026-11-02: the release/ deposit is a dated build, and "Claude outputs" holds the pre-fix
+             # code backup and staged outputs -- neither is a live source of current numbers.
+             "release", "Claude outputs"}
+# Files under Manuscript/ are not edited by the assistant without asking (FILE PROTOCOL rule 11), so a
+# stale hit there is reported but cannot be cleared by marking; it is listed for W.P.J. instead.
+SKIP_FILES = {"manuscript_review_2026-09-14.md"}   # dated review notes (2026-09-14), history by construction
 SCAN_EXT = {".md", ".py", ".js"}
 
 
@@ -230,7 +236,7 @@ def scan(root, patterns):
     for dirpath, dirnames, files in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
         for f in files:
-            if os.path.splitext(f)[1] not in SCAN_EXT:
+            if f in SKIP_FILES or os.path.splitext(f)[1] not in SCAN_EXT:
                 continue
             fp = os.path.join(dirpath, f)
             try:
@@ -257,6 +263,36 @@ def scan(root, patterns):
                 (exc if excused else unex).append(
                     (os.path.relpath(fp, root), i + 1, line.strip()[:120]))
     return unex, exc
+
+
+# --------------------------------------------------------------------------------------------
+# CODE GUARD (2026-11-02, W.P.J. & Noah). The RP is ALL colloids in the excised column at 10 PV --
+# solid AND pore-water states (IHOP c+w+g+a, HYDEQ Cf+Cs+S1+S2). The attached-only form
+# `rp = Y[3]/ti` (or HYDEQ's `rp = S_final/ti`) left up to 21% of retained mass out on glass and
+# must not come back. Flags any non-comment line that assigns a fitted `rp` from the attached/solid
+# state alone. Scripts carrying the "STALE (2026-11-02)" header are frozen and skipped; `rp_att` and
+# `rp_solid` are legitimate diagnostics and are not matched. Records/rp_mobile_inclusion.md.
+# --------------------------------------------------------------------------------------------
+RP_ATTACHED_ONLY = re.compile(r"(^|[\s;(,])rp\s*=\s*(np\.maximum\(\s*)?\(?\s*(Y\[3|S_final\b)")
+
+
+def code_guard(root):
+    hits = []
+    for sub in ("Code", os.path.join("Code", "HYDEQ")):
+        d = os.path.join(root, sub)
+        if not os.path.isdir(d):
+            continue
+        for fn in sorted(os.listdir(d)):
+            if not fn.endswith(".py") or fn == "check_consistency.py":
+                continue
+            lines = open(os.path.join(d, fn), encoding="utf-8", errors="replace").read().split("\n")
+            if any("STALE (2026-11-02)" in l for l in lines[:6]):
+                continue
+            for i, l in enumerate(lines):
+                code = l.split("#", 1)[0]
+                if RP_ATTACHED_ONLY.search(code):
+                    hits.append((os.path.join(sub, fn), i + 1, l.strip()[:120]))
+    return hits
 
 
 def main():
@@ -303,6 +339,19 @@ def main():
             if args.verbose:
                 for rp, ln, txt in exc[:6]:
                     print(f"        (excused) {rp}:{ln}: {txt}")
+
+    print()
+    print("=" * 100)
+    print("CODE GUARD  (RP must count solid + pore-water colloids; attached-only RP is retired)")
+    print("=" * 100)
+    g = code_guard(root)
+    if g:
+        fails += 1
+        print(f"FAIL  attached-only RP assignment in {len(g)} place(s):")
+        for rp, ln, txt in g:
+            print(f"        {rp}:{ln}: {txt}")
+    else:
+        print("ok    no live script builds the RP from the attached/solid state alone")
 
     print()
     print("=" * 100)

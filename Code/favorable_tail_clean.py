@@ -19,7 +19,7 @@ from scipy.optimize import least_squares
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 DATA="../Data/DataFromLi&Tong.xlsx"; DAY=86400.; L=0.2
 REV,T0,Vref=22.801836559387397,3.58,0.1667; INJPV=T0/(L/Vref)
-KR_MED={"glass":5.58e-5,"quartz":1.87e-5}   # per-second, from Serial-3 size series / quartz check; PINNED and superseded by 3.75e-5 / 1.82e-5 -- see favorable_both_models.py for why it is not updated
+KR_MED={"glass":1.257e-05,"quartz":8.909e-06}   # PINNED. 2026-11-02 (W.P.J.: "Iterate"): one r_s<->k_r iteration -- the clean per-medium constants from kr_trend.py under the all-colloid RP with widened bounds (round 1). Was 5.58e-5 / 1.87e-5.
 THETA_MED={"glass":0.375,"quartz":0.36}
 PLACE={-6.,-9.94,-15.33}; isp=lambda v:any(abs(v-p)<0.05 for p in PLACE)
 wb=openpyxl.load_workbook(DATA,data_only=True)
@@ -79,7 +79,7 @@ class Eng:
             Y[0,:]=lu.solve(Y[0,:]);Y[1,:]=lu.solve(Y[1,:])
             if t<ti and t>0.9*ti:Yst=Y.copy()
         tp=(np.arange(nt)+1)*s.dt/s.pv;x=(np.arange(90)+0.5)*s.dx
-        rp=(a_s*s._k1*Yst[0,:]+s._kmw*Yst[1,:]+s._kmg*Yst[2,:])
+        rp=Y.sum(0)/ti  # 2026-11-02: ALL colloids in the column at excision, c+w+g+a (was the retired eq (4) snapshot)
         return dict(tp=tp,C=np.maximum(C,1e-300),x=x,rp=rp)
 COLS=[("Glass Tong","L","tong","glass",0.5,4),("Glass Tong","AB","tong","glass",1.0,4),
       ("Quartz Li","B","li","quartz",0.98,2),("Quartz Li","E","li","quartz",0.98,4),("Quartz Li","I","li","quartz",0.98,8)]

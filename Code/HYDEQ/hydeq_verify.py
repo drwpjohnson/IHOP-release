@@ -61,6 +61,7 @@ class EngReference:
         tp = (np.arange(nt)+1)*s.dt/s.pv; x = (np.arange(90)+0.5)*s.dx
         rp = (a_s*kf*Yst[0,:]+kmw*Yst[1,:]+kmg*Yst[2,:]); m = (tp>0.5*INJPV)&(tp<INJPV)
         return dict(tp=tp, C=np.maximum(C,1e-300), x=x, rp=np.maximum(rp,1e-300),
+                    rp_acc=np.maximum(Y.sum(0)/ti,1e-300),   # master's CURRENT rp line (2026-11-02): rp=(Y.sum(0)/ti)
                     plat=float(C[m].mean()))
 
 
@@ -137,9 +138,13 @@ for nm, rs, a_s, a_m, fh, kr_pv in CASES:
     d_bt = np.max(np.abs(np.log10(a["C"]) - np.log10(b["C"])))
     report(f"{nm}  RP snapshot and BTEC", max(d_rp, d_bt) < 1e-10,
            f"max |dlog10| RP {d_rp:.2e}, BTEC {d_bt:.2e}")
+    # C2 (2026-11-02): the FITTED convention -- all colloids in the column at excision, c+w+g+a.
+    d_acc = np.max(np.abs(np.log10(a["rp_acc"]) - np.log10(b["rp"])))
+    report(f"{nm}  RP at excision (c+w+g+a)", d_acc < 1e-10, f"max |dlog10| {d_acc:.2e}")
 
 # ---- D ---------------------------------------------------------------------------------
-print("\nD. Johnson 2018 eq (4) validated against what the excised column physically holds.")
+print("\nD. Johnson 2018 eq (4) validated against what the excised column physically holds")
+print("   (since 2026-11-02: solid phase PLUS pore-water colloids, c+w+g+a -- Records/rp_mobile_inclusion.md).")
 print("   The column is excised after the FULL 10 PV (2.98 injection + 7 elution), and deposition")
 print("   does not stop when injection stops -- 10-15% of the final retained mass arrives during")
 print("   elution, biased downstream. Eq (4) has two errors of opposite sign that nearly cancel:")

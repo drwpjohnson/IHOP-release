@@ -25,10 +25,14 @@ CORRS=["RT","TE","MPFJ","NG","LH"]
 # corrected 2026-09-01 -- GB Li B/E/H's RP was truncated (RP row-range bug, see Records/CLAUDE.md), which biased
 # their fitted r_s; now 49.9/30.2/29.6. GB Li E now lands exactly on GB Tong AB (30.2) because they are the SAME
 # experiment (confirmed by W.P.J.) -- this table carries them as two rows, deliberately, but they are one point.
-COND=[("GB Tong L","glass",0.5,4,47.5),("GB Tong AB","glass",1.0,4,30.2),("GB Tong CS","glass",2.0,8,15.2),
-      ("Qz Tong O","quartz",0.5,8,56.7),("Qz Li B","quartz",0.98,2,120.6),("Qz Li E","quartz",0.98,4,62.3),
-      ("Qz Li I","quartz",0.98,8,68.9),("GB Li B","glass",0.98,2,49.9),("GB Li E","glass",0.98,4,30.2),
-      ("GB Li H","glass",0.98,8,29.6)]
+# FAVFIT updated 2026-11-02: favorable_both_models.py refit under the all-colloids-at-excision RP (Records/rp_mobile_inclusion.md).
+# Old -> new: gl0.5/4 47.5->45.8, gl1.1/4 30.2->30.1, gl1.1/2 49.9->49.7, gl1.1/8 29.6->29.2, qz0.5/8 56.7->55.0,
+# qz1.1/2 120.6->114.7, qz1.1/4 62.3->61.7, qz1.1/8 68.9->40.8 (r_s NOT identifiable on that column -- plateau_rs_decision.md s3b.1).
+# FAVFIT iterated 2026-11-02 (round 2, favorable refit with KR_MED pinned to the round-1 clean k_r constants): gl0.5/4 45.8->45.3, gl1.1/4 30.1->30.0, qz1.1/2 114.7->111.5, qz1.1/8 40.8->40.7; the rest unchanged.
+COND=[("GB Tong L","glass",0.5,4,45.3),("GB Tong AB","glass",1.0,4,30.0),("GB Tong CS","glass",2.0,8,15.2),
+      ("Qz Tong O","quartz",0.5,8,55.0),("Qz Li B","quartz",0.98,2,111.5),("Qz Li E","quartz",0.98,4,61.7),
+      ("Qz Li I","quartz",0.98,8,40.7),("GB Li B","glass",0.98,2,49.7),("GB Li E","glass",0.98,4,30.0),
+      ("GB Li H","glass",0.98,8,29.2)]
 
 
 def eta0(dc,U,med,Hm):

@@ -4,6 +4,18 @@
 
 *`fx_vs_IS.png` regenerated 2026‑08‑24: one series per (study, medium, size, velocity), so ionic strength is the only variable moving along any line — the old figure let size and velocity vary within a series. Series with a single ionic strength are dropped rather than plotted as isolated points on an IS axis. Lines join geometric means; the two columns with k_r on the optimiser bound (Li.M, Tong.U) are ringed in red and excluded from the lines, since their f_x is not identifiable.*
 
+> ## ✅ CURRENT AS OF 2026‑11‑03 — the all‑colloid RP refit (`rp_mobile_inclusion.md`). Supersedes the numbers below.
+>
+> | quantity | CURRENT (11‑03) |
+> |---|---|
+> | necessity vs size (Tong glass, 8 m/d, 20 mM, n = 8, pin = geomean 0.0032) | **+60.3%** (102.67 → 164.59) — Table 4 |
+> | necessity vs IS (Li glass 1.1 µm 4 m/d, 6/20/50 mM, n = 3, pin 0.0013) | **+13.8%** (24.97 → 28.42) |
+> | closure f_x = f_max(1 − e^(−\|U_sec\|/U*)), reported per‑column rule (cost ≤ 15 and f_x pin penalty ≥ 1%) | f_max **0.0060**, U* **1.12 kT**, band ×/2.76, **n = 15**, log‑RMS 0.44 |
+> | U* under alternative filters | per condition 0.88; cost filter only 1.06; all 25 points 1.20; identifiability filter only (cost‑excluded points added back) **1.28** |
+> | Spearman f_x vs \|U_sec\| | +0.43 to +0.53 across the 7 weight variants |
+>
+> Report the shape and a range (U* ≈ 1 kT, ~0.9–1.3 kT across defensible filters), as before. Figure numbering: the "Figure 8" of this record is now **Figure 6**; the size‑necessity table is **Table 4**.
+
 > ⚠ **REBUILT 2026‑08‑24 (W.P.J. approved) — every f_x number below the "Fitted f_x" heading predates the rebuild unless marked otherwise.**
 >
 > The old `fx_trend.py` could not produce the distributed `fx_trend.xlsx` at all: it wrote 4 sheets with different names, from f_x literals **hard‑coded** out of `serial_model.py` / `serial3_size_fit.py` / `serial3_quartz_check.py` (quartz on fixed‑k_f). The workbook in circulation had 5 sheets and newer numbers, so its generator was a script that is **not in `Code/`**. Same failure mode as `kr_trend.py` and `alpha_trends.py`. Everything is now computed live on the corrected objective (mean‑log plateau, branch‑aware RP window), from the *same* free fits `kr_trend.py` runs — so f_x and k_r are one common set rather than two independent fitting runs.

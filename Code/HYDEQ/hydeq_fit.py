@@ -105,9 +105,13 @@ def sizeclass(s):
 
 # corrected 2026-09-01 -- RP row-range bug fixed (Records/CLAUDE.md); glass 1.1/4 was mean(Tong AB, Li E)
 # before they were known to be one experiment, now a single value (both equal 30.2 once corrected)
-FAVFIT = {("glass", 0.5, 4.0): 47.5, ("glass", 1.1, 4.0): 30.2, ("glass", 2.0, 8.0): 15.2,
-          ("glass", 1.1, 2.0): 49.9, ("glass", 1.1, 8.0): 29.6, ("quartz", 0.5, 8.0): 56.7,
-          ("quartz", 1.1, 2.0): 120.6, ("quartz", 1.1, 4.0): 62.3, ("quartz", 1.1, 8.0): 68.9}
+# FAVFIT updated 2026-11-02: favorable_both_models.py refit under the all-colloids-at-excision RP (Records/rp_mobile_inclusion.md).
+# Old -> new: gl0.5/4 47.5->45.8, gl1.1/4 30.2->30.1, gl1.1/2 49.9->49.7, gl1.1/8 29.6->29.2, qz0.5/8 56.7->55.0,
+# qz1.1/2 120.6->114.7, qz1.1/4 62.3->61.7, qz1.1/8 68.9->40.8 (r_s NOT identifiable on that column -- plateau_rs_decision.md s3b.1).
+# FAVFIT iterated 2026-11-02 (round 2, favorable refit with KR_MED pinned to the round-1 clean k_r constants): gl0.5/4 45.8->45.3, gl1.1/4 30.1->30.0, qz1.1/2 114.7->111.5, qz1.1/8 40.8->40.7; the rest unchanged.
+FAVFIT = {("glass", 0.5, 4.0): 45.3, ("glass", 1.1, 4.0): 30.0, ("glass", 2.0, 8.0): 15.2,
+          ("glass", 1.1, 2.0): 49.7, ("glass", 1.1, 8.0): 29.2, ("quartz", 0.5, 8.0): 55.0,
+          ("quartz", 1.1, 2.0): 111.5, ("quartz", 1.1, 4.0): 61.7, ("quartz", 1.1, 8.0): 40.7}
 SEED_CQL = {("glass", 0.2, 4.0): 49.0, ("glass", 0.1, 8.0): 62.4, ("glass", 0.2, 8.0): 39.1}
 
 
@@ -314,7 +318,8 @@ def fit_ihop(d, conv, maxnfev=80):
     eng = IhopReferenceEngine(d['vel'], d['med'])
     rs0, src = seed_rs(d['med'], d['size'], d['vel'])
     kk = rs0 * d['V_MS']; krs = np.log10(KR_MED[d['med']])
-    lo = [-3.3, -3.3, np.log10(1e-4), np.log10(1e-6)]
+    # 2026-11-02 (W.P.J.): bounds WIDENED -- alpha_m lower 10^-3.3 -> 1e-6, k_r lower 1e-6 -> 1e-9 /s, after five glass columns railed under the all-colloid RP (Records/rp_mobile_inclusion.md)
+    lo = [-3.3, -6.0, np.log10(1e-4), np.log10(1e-9)]
     hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(1.0), np.log10(.1)]
     best = None
     for s0 in ([-1.5, -1., np.log10(.005), krs], [-.5, -.3, np.log10(.02), krs],

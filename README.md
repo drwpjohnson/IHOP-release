@@ -1,10 +1,10 @@
 # IHOP — Interception-History Outcome Predictor for colloid transport in porous media
 
 **Code, data, and methods records for:**
-Johnson, W. P., et al. (2026). *[manuscript title]*. Submitted to *Water Resources Research*.
+Johnson, W. P., et al. (2026). *Beyond Straining and Detachment Coefficients: Interception History-Based Description of Colloid Transport in Groundwater*. *Water Resources Research* (in revision).
 
 **Archival copy:** Zenodo, [https://doi.org/10.5281/zenodo.22715530](https://doi.org/10.5281/zenodo.22715530)
-**This repository:** the same deposit, browsable, tagged `v1.0-wrr-submission` at the state deposited to Zenodo.
+**This repository:** the same deposit, browsable. Tags: `v1.0.1-wrr-submission` = Zenodo v1.0 (as submitted); `v1.1-wrr-revision` = Zenodo v1.1 (as revised). **What changed between them: `CHANGELOG.md`.**
 
 ---
 
@@ -22,9 +22,9 @@ The experimental data are **digitized from previously published column experimen
 
 ```
 MANIFEST.md                    what ships, what is withheld, and why
-Code/                          44 scripts: the fitting engine, trend analyses, figure and table builders
+Code/                          39 scripts: the fitting engine, trend analyses, figure and table builders
 Code/HYDEQ/                    the conventional-model (HYDEQ) comparison, fitted under the identical objective
-Records/                       12 methods and decision records (see RELEASE_MANIFEST.md for the reasoning)
+Records/                       13 methods and decision records (see RELEASE_MANIFEST.md for the reasoning)
 Data/                          the tidy experimental dataset (CSV), its extractor, and its README
 Manuscript/Figures/            figure workbooks — the manuscript figures are native Excel charts,
                                so these files ARE the plotted values (SI-Figures/ holds the SI sources)
@@ -58,12 +58,12 @@ The chain, in dependency order:
 | step | command | produces |
 |---|---|---|
 | 1 | `python unfav_master_fit.py` | `UnfavorableMaster.xlsx` — all 29 unfavorable columns fitted (~10 min) |
-| 2 | `python alpha_trends.py` · `python kr_trend.py` · `python fx_trend.py` | the three trend workbooks behind Figures 5, 7–10 and Tables 4–5, SI-6 |
-| 3 | `python canon_nokr_fit.py` | `fits_canonical_IHOP.xlsx`, `canon_nokr_stats.json` — the k_r necessity test |
+| 2 | `python alpha_trends.py` · `python kr_trend.py` · `python fx_trend.py` | the three trend workbooks behind Figures 5–6, SI-4–SI-6 and Tables 4, SI-6 |
+| 3 | `python canon_nokr_fit.py --studies Li` · `python nokr_all_columns.py` | `fits_canonical_IHOP.xlsx` (Figure 4, with k_r free and k_r = 0) and the k_r-removal cost on all 29 columns (`nokr_all_costs.csv`) |
 | 4 | `python transfer_test.py` · `python weight_robustness.py` | `TransferTest.xlsx`, `WeightRobustness.xlsx` |
 | 5 | `python build_table3.py` | `table3_rows.json` and the Table 3 markdown |
 | 6 | `cd HYDEQ && python hydeq_fit.py --conv accum` then `python hydeq_export.py --fullset` and `python hydeq_fullset_analysis.py` | the 29-column × 8-structure HYDEQ comparison (this is the long step: 112 fits) and `hydeq_fullset_stats.json` |
-| 7 | `python build_figure7.py` … `build_figure10.py`, `driver_fig6.py`, `driver_fig4_si5.py` | the native-Excel figure workbooks |
+| 7 | `python build_figure7.py` … `build_figure10.py`, `driver_fig6.py`, `driver_fig4_si5.py` | native-Excel figure workbooks under their builder names, which predate the manuscript's renumbering: build_figure7 → Figure 5, build_figure8 → Figure 6, build_figure9 → Figure SI-5, build_figure10 → Figure SI-6. The hand-finished workbooks the paper uses are in `Manuscript/Figures/` |
 | 8 | `python check_consistency.py` | re-derives every headline number from the artefact that owns it and greps the tree for superseded values asserted as current |
 
 `Records/` documents each step's method, the decisions behind it, and the numbers it is expected to reproduce.
@@ -72,7 +72,7 @@ The chain, in dependency order:
 
 This deposit is a reproducer chain for the paper, not a package. The IHOP engine and its data conventions live in unfav_master_fit.py, and every number in the paper comes from running the scripts here as they are. To fit IHOP to other column experiments, write your data into the tidy-CSV format described in Records/data_inventory.md (one row per BTEC or RP point, with column metadata) or adapt the loader at the top of unfav_master_fit.py. Do not re-derive the model from the paper or rewrite the fitting engine. In particular:
 
-The retention profile is the accumulated solid phase at excision (all attached colloids at the end of the 10 PV run). An earlier convention, an injection-window snapshot, is retired and must not be reintroduced; the favorable-condition script favorable_both_models.py still uses it for reasons documented in Records/plateau_rs_decision.md §3b, and is not a template for new fits.
+The retention profile is every colloid in the excised segment at the end of the 10 PV run — attached and in the pore water (states c + w + g + a), because the excised sediment was extracted with its pore water. Two earlier conventions are retired and must not be reintroduced: the attached-only profile used in v1.0 of this deposit (see `CHANGELOG.md` and Records/rp_mobile_inclusion.md) and the injection-window snapshot of Johnson et al. (2018) eq. 4. The engines assert mass balance on every run.
 
 The objective, weights, RP-shape window rule, C₀ handling, plateau tolerance and detection floor are method choices, recorded with their reasons in Records/. Change them only deliberately, and say so in your own record.
 
@@ -84,13 +84,13 @@ If you are using an AI assistant to do the adaptation, give it this section and 
 
 **`check_consistency.py` reports "8 source artefact(s) missing" on a fresh clone.** This is expected, not a defect. It derives several claims from three JSON files that are *not* shipped — `hydeq_fullset_stats.json`, `canon_nokr_stats.json`, `table3_rows.json` — because they are plumbing between the Python analyses and the document builders, and the workbooks carry the same numbers. They are regenerated by steps 3, 5 and 6 above; once those have run, the checker covers all of its claims.
 
-**Nine scripts read the original source workbook, `Data/DataFromLi&Tong.xlsx`, which is not redistributed** (it is the authors' digitization of the published experiments; the tidy CSV is the licensed extract). These are the favorable-chemistry and early size-series scripts: `favorable_both_models.py`, `favorable_tail_SI.py`, `favorable_tail_clean.py`, `fx_pin_test.py`, `gl_is_free_test.py`, `gl_is_fx.py`, `qz_is_fx.py`, `serial3_quartz_check.py`, `serial3_size_fit.py`. Their outputs ship (`Manuscript/FigsExcelsFavorable/Favorable_data_and_sim.xlsx`, `Tables/Table-SI-4-ParamsFavorable.xlsx`), and the scripts are included so the method is inspectable, but they cannot be re-run from this deposit alone. Every unfavorable-set script reads the shipped CSV and runs as-is.
+**Three scripts read the original source workbook, `Data/DataFromLi&Tong.xlsx`, which is not redistributed** (it is the authors' digitization of the published experiments; the tidy CSV is the licensed extract). These are the favorable-chemistry scripts: `favorable_both_models.py`, `favorable_tail_SI.py`, `favorable_tail_clean.py`. Their outputs ship (`Manuscript/FigsExcelsFavorable/Favorable_data_and_sim.xlsx`, `Tables/Table-SI-5-ParamsFavorable.xlsx`), and the scripts are included so the method is inspectable, but they cannot be re-run from this deposit alone. (v1.0 also shipped six early size-series scripts that read it; they used the retired snapshot convention and are withheld from v1.1.) Every unfavorable-set script reads the shipped CSV and runs as-is.
 
 ---
 
 ## Model in one paragraph
 
-Four mobile/immobile states in series — core (c) → near-surface wall population (w) → grain-contact crawl (g) → attached (a) — with delivery rate r_s from clean-bed filtration theory, single-interception attachment efficiency α_s, crawl attachment efficiency α_m, focusing fraction f_x (w → g recruitment), and a crawl-to-wall release rate k_r; near-surface velocity v_ns = 0.05 v. Per column, α_s, α_m, f_x and k_r are fitted jointly to the BTEC and RP under a five-block weighted log-residual objective; r_s is pinned to the favorable-chemistry anchor for the same medium, size and velocity. `Records/` and the paper's Methods give the full statement; `Records/identifiability_and_necessity_tests.md` and `weight_robustness.md` record what each parameter is doing and whether the conclusions survive reweighting.
+Four mobile/immobile states in series — core (c) → near-surface wall population (w) → grain-contact crawl (g) → attached (a) — with delivery rate r_s from clean-bed filtration theory, single-interception attachment efficiency α_s, crawl attachment efficiency α_m, focusing fraction f_x (w → g recruitment), and a crawl-to-wall release rate k_r; near-surface velocity v_ns = 0.05 v. Per column, the four parameters α_s, α_m, f_x and k_r are fitted jointly to the BTEC and RP under a five-block weighted log-residual objective; r_s is pinned to the favorable-chemistry anchor for the same medium, size and velocity. `Records/` and the paper's Methods give the full statement; `Records/identifiability_and_necessity_tests.md` and `weight_robustness.md` record what each parameter is doing and whether the conclusions survive reweighting.
 
 ---
 

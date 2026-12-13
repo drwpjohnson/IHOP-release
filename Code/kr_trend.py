@@ -42,7 +42,7 @@ against +4.3%/+0.8% before -- the load-bearing claim is untouched.
   which bound a degenerate column drifts to is not the criterion. The filter is now the pinning
   penalty itself: a column whose cost is insensitive to k_r (<1%) cannot vote on its value. That
   excludes 9 of 29 columns -- stricter and more honest than the 2 the floor test caught. **
-Fair constants (geomean over IDENTIFIABLE columns, pinning penalty >= 1%): glass 3.75e-5/s (n=14),
+Fair constants (geomean over IDENTIFIABLE columns, pinning penalty >= 1%): glass 3.75e-5/s (n=14),  # superseded 2026-11-02 (attached-only RP era; Records/rp_mobile_inclusion.md)
 quartz 1.82e-5/s (n=6), i.e. quartz 2.06x below glass -- consistent with the superseded 2.13x recorded under
 the snapshot convention, so the medium offset survives both the convention change and the corrected
 filter. (Clean-over-all-quartz is 1.14x and is NOT the number to quote; it is kept in the workbook
@@ -75,7 +75,8 @@ from openpyxl.styles import Font
 # unidentifiable k_r sits at 5.63e-3, which 2e-4 CLIPPED. Clipping is how the earlier "flat 3-20 mM"
 # error happened, so the axis follows the data even at the cost of empty space; the degenerate point
 # is excluded from the constants (see the identifiability filter in main()) but is still SHOWN.
-KR_YLIM = (5e-7, 1e-2)
+KR_YLIM = (5e-10, 1e-2)   # 2026-11-02: lower limit below the widened 1e-9 k_r bound. k_r is now written to 4 significant
+# figures, not 8 decimals -- 8-dp rounding stored the 1e-9 floor-hits as 0.0, which zeroed geomeans in the figure builders.
 exec(open("unfav_master_fit.py").read().split("# ---- fit all unfavorable")[0])  # engine, seed_rs, loaders
 
 
@@ -116,10 +117,11 @@ def fit(k, kr_fixed=None, nin=None):
         slm = ts(r['tp'], np.log10(np.maximum(r['C'], 1e-6))); tsl = W_TSLOPE * np.array([slm - sld if sld == sld else 0.])
         return np.concatenate([rpx, shp, pl, tl, tsl])
     if kr_fixed is not None:
-        lo = [-3.3, -3.3, np.log10(1e-4)]; hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(1.0)]
+        # 2026-11-02 (W.P.J.): bounds WIDENED -- alpha_m lower 10^-3.3 -> 1e-6, k_r lower 1e-6 -> 1e-9 /s, after five glass columns railed under the all-colloid RP (Records/rp_mobile_inclusion.md)
+        lo = [-3.3, -6.0, np.log10(1e-4)]; hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(1.0)]
         starts = [[-1.5, -1., np.log10(.005)], [-.5, -.3, np.log10(.02)], [-2.3, -1.5, np.log10(.001)]]
     else:
-        lo = [-3.3, -3.3, np.log10(1e-4), np.log10(1e-6)]; hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(1.0), np.log10(.1)]
+        lo = [-3.3, -6.0, np.log10(1e-4), np.log10(1e-9)]; hi = [np.log10(1 - 1e-4), np.log10(.999), np.log10(1.0), np.log10(.1)]
         starts = [[-1.5, -1., np.log10(.005), krs], [-.5, -.3, np.log10(.02), krs], [-2.3, -1.5, np.log10(.001), krs - 0.5]]
     best = None
     for s0 in starts:
@@ -179,7 +181,7 @@ def main():
         nec[med]['free'] += cf; nec[med]['pin'] += cp
         PEN[k] = 100 * (cp - cf) / max(cf, 1e-9)
         nec[med]['rows'].append((FREE[k]['tag'], FREE[k]['size'], FREE[k]['vel'], FREE[k]['IS'],
-                                 round(FREE[k]['kr'], 8), round(cf, 2), round(cp, 2), round(PEN[k], 1)))
+                                 float(f"{FREE[k]['kr']:.4g}"), round(cf, 2), round(cp, 2), round(PEN[k], 1)))
     # ---- 'clean' geomean = columns where k_r is IDENTIFIABLE (W.P.J., 2026-08-25) ----
     # WAS a one-sided floor test (k_r <= 1.5e-6). That is broken, and the accum refit proved it:
     # Li.M's k_r moved from 1.00e-6 (railed at the LOWER bound) to 5.63e-3 -- 3.75 dex -- at a cost
@@ -219,18 +221,20 @@ def main():
     hd(ws, 4, ["medium", "col", "size_um", "v_mday", "IS_mM", "k_r_/s", "k_r_/PV", "fit_cost", "plot_group"])
     for i, k in enumerate(sorted(FREE, key=lambda k: (FREE[k]['med'], FREE[k]['size'], FREE[k]['vel'])), 5):
         d = FREE[k]
-        for j, v in enumerate([d['med'], d['tag'], d['size'], d['vel'], d['IS'], round(d['kr'], 8), round(d['kr_pv'], 4), round(d['cost'], 2), grp(d)], 1):
+        for j, v in enumerate([d['med'], d['tag'], d['size'], d['vel'], d['IS'], float(f"{d['kr']:.4g}"), round(d['kr_pv'], 4), round(d['cost'], 2), grp(d)], 1):
             ws.cell(i, j, v)
     for c, w in zip("ABCDEFGHI", [8, 9, 8, 8, 7, 12, 10, 9, 16]): ws.column_dimensions[c].width = w
 
     ws = wb.create_sheet("reference constants")
     ws.cell(1, 1, "Reference k_r constants (per-medium)").font = B
-    ws.cell(2, 1, "Geomean of free fits. 'clean' excludes fit-floor hits (k_r<=1.5e-6): ONE per medium under the corrected objective -- glass 0.5 um 50 mM (U) and quartz 1.1 um 20 mM (M). NOT 'the two 50 mM points' (the quartz floor-hit is at 20 mM). Superseded necessity-fit values: glass 5.58e-5, quartz 1.87e-5.").font = IT
+    _fh = lambda med: ", ".join(f"{FREE[k]['tag']} ({FREE[k]['size']:g} um {FREE[k]['vel']:g} m/d {FREE[k]['IS']:g} mM)" for k in sorted(FREE, key=lambda k: (FREE[k]['size'], FREE[k]['tag'])) if FREE[k]['med'] == med and FREE[k]['kr'] <= 1.5e-6) or "none"
+    # 2026-11-03: floor-hit labels are COMPUTED from the fits (they were hard-coded to the 08-24 set, U and M, and went stale after the 2026-11-02 refit)
+    ws.cell(2, 1, f"Geomean of free fits. 'clean' excludes fit-floor hits (k_r<=1.5e-6). Floor hits in this run -- glass: {_fh('glass')}; quartz: {_fh('quartz')}. Superseded necessity-fit values: glass 5.58e-5, quartz 1.87e-5.").font = IT
     hd(ws, 4, ["line", "k_r_/s", "n", "note"])
-    ws.cell(5, 1, "glass geomean (all)"); ws.cell(5, 2, round(Fg, 8)); ws.cell(5, 3, len(gk))
-    ws.cell(6, 1, "glass geomean (clean)"); ws.cell(6, 2, round(Fg_clean, 8)); ws.cell(6, 3, sum(1 for x in gk if x > 1.5e-6)); ws.cell(6, 4, "excl floor-hit U (0.5 um 50 mM)")
-    ws.cell(7, 1, "quartz geomean (all)"); ws.cell(7, 2, round(Fq, 8)); ws.cell(7, 3, len(qk))
-    ws.cell(8, 1, "quartz geomean (clean)"); ws.cell(8, 2, round(Fq_clean, 8)); ws.cell(8, 3, sum(1 for x in qk if x > 1.5e-6)); ws.cell(8, 4, "excl floor-hit M (1.1 um 20 mM)")
+    ws.cell(5, 1, "glass geomean (all)"); ws.cell(5, 2, float(f"{Fg:.4g}")); ws.cell(5, 3, len(gk))
+    ws.cell(6, 1, "glass geomean (clean)"); ws.cell(6, 2, float(f"{Fg_clean:.4g}")); ws.cell(6, 3, sum(1 for x in gk if x > 1.5e-6)); ws.cell(6, 4, f"excl floor hits: {_fh('glass')}")
+    ws.cell(7, 1, "quartz geomean (all)"); ws.cell(7, 2, float(f"{Fq:.4g}")); ws.cell(7, 3, len(qk))
+    ws.cell(8, 1, "quartz geomean (clean)"); ws.cell(8, 2, float(f"{Fq_clean:.4g}")); ws.cell(8, 3, sum(1 for x in qk if x > 1.5e-6)); ws.cell(8, 4, f"excl floor hits: {_fh('quartz')}")
     ws.cell(9, 1, "glass/quartz ratio (clean/clean)"); ws.cell(9, 2, round(Fg_clean / Fq_clean, 2)); ws.cell(9, 4, "SYMMETRIC -- quote this")
     ws.cell(10, 1, "glass/quartz ratio (clean/all)"); ws.cell(10, 2, round(Fg_clean / Fq, 2)); ws.cell(10, 4, "asymmetric; shown only for continuity with the pre-2026-08-24 sheets")
     for c, w in zip("ABCD", [24, 12, 6, 28]): ws.column_dimensions[c].width = w

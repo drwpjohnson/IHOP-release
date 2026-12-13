@@ -44,7 +44,7 @@ SNAP_SRC = "rp=(a_s*kf*Yst[0,:]+kmw*Yst[1,:]+kmg*Yst[2,:])"
 # The accumulated attached population at the END of the run (10 PV), divided by the injection
 # duration so it lands in the same units the amplitude anchor logK expects. This is exactly what
 # Code/HYDEQ/hydeq_engine.py's IhopReferenceEngine returns as its `rp`.
-ACCUM_SRC = "rp=(Y[3,:]/ti)"
+ACCUM_SRC = "rp=(Y.sum(0)/ti)"   # 2026-11-02: all states (was "rp=(Y[3,:]/ti)")
 
 
 def load_engine(accum):

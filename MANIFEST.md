@@ -1,6 +1,6 @@
 # Deposit manifest
 
-Built 2026-09-11 by `Code/build_release.py`.
+Built 2026-12-13 by `Code/build_release.py`.
 
 **This deposit is a curated subset of a larger private research repository.** It contains the code,
 data and methods records needed to reproduce the figures, tables and claims of the accompanying
@@ -15,8 +15,8 @@ gives the reasoning for each call (records).
 
 ## Contents
 
-- `Code/` — 44 scripts, the reproducer chain for the paper.
-- `Records/` — 12 methods and decision records.
+- `Code/` — 39 scripts, the reproducer chain for the paper.
+- `Records/` — 13 methods and decision records.
 - `Data/` — the tidy experimental dataset, its extractor, and its README. **The experimental data are
   digitized from previously published experiments (Li et al.; Li and Johnson; Tong and Johnson); this
   is a compilation, not a new dataset. Cite the original papers for the measurements.**
@@ -30,7 +30,7 @@ gives the reasoning for each call (records).
   workbook may produce small differences from the copy included here; the generated workbooks are
   guideposts for recreating the analysis, whereas these table files are what the paper reports.
 
-## Withheld — code (32 scripts)
+## Withheld — code (38 scripts)
 
 - `Serial-1-Intended.py`
 - `Serial-1-plot_fits.py`
@@ -51,32 +51,41 @@ gives the reasoning for each call (records).
 - `build_workbook_e.py`
 - `build_workbook_f.py`
 - `delta_fx_probe.py`
+- `fx_pin_test.py`
 - `fx_usec_closure.py`
+- `gl_is_free_test.py`
+- `gl_is_fx.py`
 - `identif_kr.py`
 - `mfpt_size.py`
 - `overlay_bytag.py`
 - `overlay_d_bytag.py`
 - `plot_identif_kr.py`
 - `quartz_check_fits.py`
+- `qz_is_fx.py`
 - `rs_sigma_probe.py`
 - `run_c.py`
 - `serial3_favorable_fit.py`
+- `serial3_quartz_check.py`
+- `serial3_size_fit.py`
 - `serial_model.py`
 - `tong_size_fit2.py`
 - `vns_free_probe.py`
 
-## Withheld — records (20 files)
+## Withheld — records (23 files)
 
 - `CLAUDE.md`
 - `RESUME_2026-08-29.md`
 - `RESUME_2026-08-30.md`
 - `RESUME_2026-09-10.md`
+- `RESUME_2026-09-11.md`
+- `RESUME_2026-09-14.md`
 - `Serial-1-record.md`
 - `Serial-2-record.md`
 - `Serial-3-record.md`
 - `Serial-Arc-summary.md`
 - `alpha_m_distribution.md`
 - `amg_crawl_attachment.md`
+- `apparent_kf_distance_dependence.md`
 - `evidence_map.md`
 - `figure1_hydeq_template_record.md`
 - `interception_history_apriori_alpha_working_record.md`

@@ -23,7 +23,7 @@ does not rest on them and a deposit is not a lab notebook.
 
 ---
 
-## INCLUDE — 11 of 30 files
+## INCLUDE — 12 files (11 at v1.0; `rp_mobile_inclusion.md` added for v1.1, 2026-11-03)
 
 | file | why it ships |
 |---|---|
@@ -34,8 +34,9 @@ does not rest on them and a deposit is not a lab notebook.
 | `hydeq_hydrus_verification.md` | Independent cross-check of the HYDEQ implementation against HYDRUS-1D. Directly answers the obvious reviewer question of whether the comparator was implemented fairly. |
 | `replicate_transfer_test.md` | Methods record for the transfer test — the paper's strongest predictive claim. **See the consent note below.** |
 | `weight_robustness.md` | Supports the SI robustness section, and documents that the objective is RP-shape-dominated. |
-| `kr_trend_analysis.md` | Supports Figures 9 and 10 (k_r vs size, IS, velocity). |
-| `fx_trend_analysis.md` | Supports Figure 8 (f_x closure against secondary-minimum depth). |
+| `kr_trend_analysis.md` | Supports Figures SI-5 and SI-6 (k_r vs size, velocity) and Table SI-6 (k_r necessity). *(v1.0 text said Figures 9 and 10 — renumbered.)* |
+| `fx_trend_analysis.md` | Supports Figure 6 (f_x closure against secondary-minimum depth) and Table 4 (f_x necessity). *(v1.0 text said Figure 8 — renumbered.)* |
+| `rp_mobile_inclusion.md` | **v1.1.** The retention-profile correction: the RP counts every colloid in the excised segment (attached and pore water), which changed every fit and several conclusions between v1.0 and v1.1. A reader comparing the two deposits needs it. |
 | `aplat_plateau_alpha.md` | Defines a_plat, the empirical plateau attachment efficiency used in the trend figures. |
 | `favorable_tail_reality.md` | Supports the favorable-fit tail treatment reported in the favorable fits table. |
 
@@ -126,7 +127,7 @@ makes no claim about any of them, so they would arrive without the context neede
    values with no other role.
 
    **W.P.J.'s judgment on the substance, recorded because it is the reason not to chase this
-   further:** k_r proved an *unnecessary* parameter for this dataset — dropping it costs +1.7% total
+   further:** k_r proved an *unnecessary* parameter for this dataset — dropping it costs +1.7% total  *(superseded 2026-11-02 — attached-only RP; current values in Records/rp_mobile_inclusion.md)*
    — so analyses of k_r itself are on thin ice regardless. Where these constants appear, k_r is being
    **pinned so that the other parameters can be extracted** (`favorable_both_models.py` pins it
    precisely so that f_x becomes identifiable). The exact pin is therefore not load-bearing for those
