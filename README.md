@@ -4,7 +4,7 @@
 Johnson, W. P., et al. (2026). *Beyond Straining and Detachment Coefficients: Interception History-Based Description of Colloid Transport in Groundwater*. *Water Resources Research* (in revision).
 
 **Archival copy:** Zenodo, [https://doi.org/10.5281/zenodo.22715530](https://doi.org/10.5281/zenodo.22715530)
-**This repository:** the same deposit, browsable. Tags: `v1.0.1-wrr-submission` = Zenodo v1.0 (as submitted); `v1.1-wrr-revision` = Zenodo v1.1 (as revised). **What changed between them: `CHANGELOG.md`.**
+**This repository:** the same deposit, browsable. Tags: `v1.0.1-wrr-submission` = Zenodo v1.0 (as submitted); `v1.1-wrr-revision` = Zenodo v1.1 (as revised; **reproduces the WRR 2026 paper**); `v1.2` = fitting routine made robust for other data sets (natural sediments, bacteria, large colloids). **What changed between them: `CHANGELOG.md`.**
 
 ---
 
@@ -57,7 +57,7 @@ The chain, in dependency order:
 
 | step | command | produces |
 |---|---|---|
-| 1 | `python unfav_master_fit.py` | `UnfavorableMaster.xlsx` — all 29 unfavorable columns fitted (~10 min) |
+| 1 | `python unfav_master_fit.py` | `UnfavorableMaster_v1.2.xlsx` — all 29 unfavorable columns fitted with the v1.2 routine (~10 min). The paper's fits (`UnfavorableMaster.xlsx`, which steps 2–8 read) come from v1.1; check out tag `v1.1-wrr-revision` to regenerate them. |
 | 2 | `python alpha_trends.py` · `python kr_trend.py` · `python fx_trend.py` | the three trend workbooks behind Figures 5–6, SI-4–SI-6 and Tables 4, SI-6 |
 | 3 | `python canon_nokr_fit.py --studies Li` · `python nokr_all_columns.py` | `fits_canonical_IHOP.xlsx` (Figure 4, with k_r free and k_r = 0) and the k_r-removal cost on all 29 columns (`nokr_all_costs.csv`) |
 | 4 | `python transfer_test.py` · `python weight_robustness.py` | `TransferTest.xlsx`, `WeightRobustness.xlsx` |
@@ -70,15 +70,15 @@ The chain, in dependency order:
 
 ### Applying the model to other data
 
-This deposit is a reproducer chain for the paper, not a package. The IHOP engine and its data conventions live in unfav_master_fit.py, and every number in the paper comes from running the scripts here as they are. To fit IHOP to other column experiments, write your data into the tidy-CSV format described in Records/data_inventory.md (one row per BTEC or RP point, with column metadata) or adapt the loader at the top of unfav_master_fit.py. Do not re-derive the model from the paper or rewrite the fitting engine. In particular:
+This deposit is a reproducer chain for the paper, not a package. The IHOP engine and its data conventions live in unfav_master_fit.py. **From v1.2 the fitting routine takes other data sets directly:** write the data into the tidy-CSV format described in Records/data_inventory.md (one row per BTEC or RP point, with column metadata), put that data set's constants (injection length, porosity, grain size, fluid, detection limit, run length) in a setup file like those in `Code/setups/`, and run `python unfav_master_fit.py --setup setups/<name>.json --out <name>_master.xlsx`. Three such data sets ship with v1.2 (Central Sands natural sediment, DA001 bacteria, 5.7 µm microspheres; Data/README_experimental_data.md). Do not re-derive the model from the paper or rewrite the fitting engine. In particular:
 
 The retention profile is every colloid in the excised segment at the end of the 10 PV run — attached and in the pore water (states c + w + g + a), because the excised sediment was extracted with its pore water. Two earlier conventions are retired and must not be reintroduced: the attached-only profile used in v1.0 of this deposit (see `CHANGELOG.md` and Records/rp_mobile_inclusion.md) and the injection-window snapshot of Johnson et al. (2018) eq. 4. The engines assert mass balance on every run.
 
 The objective, weights, RP-shape window rule, C₀ handling, plateau tolerance and detection floor are method choices, recorded with their reasons in Records/. Change them only deliberately, and say so in your own record.
 
-Two load-time checks protect this dataset — the tidy CSV must have ≥ 1,200 rows from both source studies, and every RP must have exactly 10 depth points. They exist because both conditions were once silently violated here (Records/CLAUDE.md). For a different dataset they will fail by design; relax them in the loader knowingly rather than working around them.
+Two load-time checks protect the Li & Tong dataset — the tidy CSV must have ≥ 1,200 rows from both source studies, and every RP must have exactly 10 depth points. They exist because both conditions were once silently violated here (Records/CLAUDE.md). They apply only when no `--setup` is given; the 4-point peaked-profile window (`--nin-peaked`) is specific to a 10-point / 2 cm RP grid and should be re-derived for other grids.
 
-If you are using an AI assistant to do the adaptation, give it this section and Records/CLAUDE.md before it touches a file, and have it confirm that a refit of two or three of the published columns reproduces the values in Manuscript/FigsExcelsUnfav/UnfavorableMaster.xlsx before and after its changes. A rewritten engine that runs without error is the failure mode to guard against, not a crash.
+If you are using an AI assistant to do the adaptation, give it this section and Records/CLAUDE.md before it touches a file, and have it confirm that a refit of two or three of the published columns reproduces the values in Manuscript/FigsExcelsUnfav/UnfavorableMaster_v1.2.xlsx (`python unfav_master_fit.py --check`) before and after its changes. A rewritten engine that runs without error is the failure mode to guard against, not a crash.
 
 ### Two things to know before running
 

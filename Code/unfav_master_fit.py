@@ -2,6 +2,16 @@
 cleaned tidy CSV, one column at a time, and assemble the single unfavorable master table + a plottable
 worksheet per physical condition.
 
+** v1.2 (2026-12-17, N.W. & W.P.J.) -- FITTING ROUTINE MADE ROBUST FOR OTHER DATA; kinetic structure unchanged. **
+  * Objective rules 1 (pointwise plateau), 2C (detection limit / 2), 3 (BTEC weights x2), 4 (span-scaled RP shape),
+    developed by N.W. on natural-sediment / bacteria / 5.7 um data -- see the comment above build().
+  * r_s constrained within x2 of its anchor (the anchor's accuracy; e.g. the factor-two uncertainty in C0), replacing
+    the fixed r_s described below. That reverses the 2026-08 rejection of an r_s band (plateau_rs_decision.md s3).
+    On the 29 Li & Tong columns it halves the first-RP-point error on multiexponential profiles (Records/v12_fitting_update.md).
+  * Multistart 3 seeds x 3 r_s starts, max_nfev 120. --setup <json> for data sets other than Li & Tong (setups/).
+  * The WRR 2026 (v1.1) fits are NOT reproduced by this version: use the v1.1 release (doi 10.5281/zenodo.25168105).
+  The v1.1 description below is kept for the record; where it says r_s is FIXED, read "within x2" for v1.2.
+
 Method (W.P.J., 2026-08):
   * Fit each unfavorable column separately (its own C0). Replicates are averaged at the PARAMETER level
     (mean over the columns), NOT by averaging curves -- so no C0-normalization is needed.
@@ -48,7 +58,8 @@ Workbook (UnfavorableMaster.xlsx):
 Run from Code/ with the cleaned CSV in ../Data/ (see extract_tidy_data.py). Canonical data description: Records/data_inventory.md.
 
 Usage (added 2026-09-22, after a re-user's assistant silently rewrote the engine -- see README):
-    python3 unfav_master_fit.py                       # full fit, writes ../Manuscript/FigsExcelsUnfav/UnfavorableMaster.xlsx
+    python3 unfav_master_fit.py                       # full fit, writes ../Manuscript/FigsExcelsUnfav/UnfavorableMaster_v1.2.xlsx
+    python3 unfav_master_fit.py --setup setups/cs.json --out cs_master.xlsx   # another data set (v1.2)
     python3 unfav_master_fit.py --check               # GOLDEN-VALUE CHECK: refit 3 published columns, compare to the archived
                                                       #   master, exit 1 on mismatch. RUN THIS BEFORE AND AFTER ANY EDIT.
     python3 unfav_master_fit.py --csv my.csv --allow-small-csv --out my_master.xlsx --nin-peaked 4
@@ -67,11 +78,19 @@ import argparse, os, sys
 _ap=argparse.ArgumentParser(description="IHOP (Serial-3) fit of every unfavorable column in the tidy CSV. See module docstring.")
 _ap.add_argument("--csv",default="../Data/LiTong_experimental_data_tidy.csv",help="tidy CSV (one row per BTEC/RP point; format: Records/data_inventory.md)")
 _ap.add_argument("--allow-small-csv",action="store_true",help="relax the >=1200-row / both-studies guard, which exists to protect THIS project's shared master file (see below). Required for any other dataset.")
-_ap.add_argument("--out",default="../Manuscript/FigsExcelsUnfav/UnfavorableMaster.xlsx",help="output workbook")
+_ap.add_argument("--out",default="../Manuscript/FigsExcelsUnfav/UnfavorableMaster_v1.2.xlsx",help="output workbook (v1.2 default; the v1.1 WRR-2026 fits stay in UnfavorableMaster.xlsx, untouched)")
 _ap.add_argument("--nin-peaked",type=int,default=4,help="inlet points scored on a PEAKED profile; 4 is specific to the 10-point / 2 cm grid (see sl()). Re-derive for another grid.")
 _ap.add_argument("--check",nargs="?",const="Li.R,Li.AE,Tong.R",metavar="STUDY.COL,...",
                  help="golden-value check: refit only these columns (default Li.R,Li.AE,Tong.R -- a multiexponential glass, a peaked quartz, and the non-detect-bearing quartz column), compare to --master, write nothing, exit 1 on mismatch")
-_ap.add_argument("--master",default="../Manuscript/FigsExcelsUnfav/UnfavorableMaster.xlsx",help="archived master to compare against in --check")
+_ap.add_argument("--master",default="../Manuscript/FigsExcelsUnfav/UnfavorableMaster_v1.2.xlsx",help="archived master to compare against in --check (v1.2 fits; the v1.1 WRR fits are reproduced by the v1.1 release, not by this version)")
+_ap.add_argument("--setup",default=None,help="data-set setup JSON (constants for a data set other than Li & Tong; see setups/). Data input only -- no kinetic constant is set here.")
+_ap.add_argument("--rs-band",type=float,default=None,help="r_s constrained to [pin/band, pin*band] (v1.2 default 2.0 = the accuracy of the anchor); 1 = pinned as in v1.1")
+_ap.add_argument("--maxnfev",type=int,default=120,help="max function evaluations per start (v1.2: 120)")
+_ap.add_argument("--workers",type=int,default=1,help="parallel processes for the column fits")
+_ap.add_argument("--only",default="",help="comma list STUDY.COL: fit only these (with their whole condition, for the branch vote)")
+_ap.add_argument("--no-nd",action="store_true",help="drop BTEC_ND rows (VERIFICATION ONLY: parity with pre-v1.2 fits that did not read them)")
+_ap.add_argument("--eval-json",default=None,help="VERIFICATION: evaluate the objective at the parameters stored in a fits JSON and compare with its stored cost; writes nothing")
+_ap.add_argument("--save-json",default=None,help="also write every column's fit (parameters, blocks, RMS, pin) to this JSON")
 args=_ap.parse_args()
 CSV=args.csv
 DAY=86400.; L=0.2; REV,T0,Vref=22.801836559387397,3.58,0.1667; INJPV=T0/(L/Vref)
@@ -80,6 +99,30 @@ THETA={"glass":0.375,"quartz":0.36}
 W_RP,W_SHAPE,W_PLAT,W_TAIL,W_TSLOPE=6.0,2.5,20.0,3.0,16.0  # W_PLAT = weight on plateau MEAN-log target (1.2-4 PV)
 PLAT_TOL=0.25  # mean-centered plateau tolerance (log dex): penalize only when |model_mean - data_mean| > PLAT_TOL (avoids over-fitting the f_x<->k_r degeneracy)
 kB=1.381e-23;gg=9.806;RHO_C=1055.;RHO_F=998.;MU=9.8e-4;TK=298.2;DP=0.510e-3;HAM={"glass":7.17e-21,"quartz":1.96e-20}
+# ---- v1.2 (2026-12, N.W. & W.P.J.): DATA-SET SETUP. Data-input constants only (geometry, injection, porosity,
+# grain size, fluid, Hamaker, detection limit, run length, replicate SD). Nothing kinetic is set here.
+# Default (no --setup) = the Li & Tong values above, unchanged.
+import json
+SETUP=json.load(open(args.setup)) if args.setup else {}
+_S=SETUP.get
+if args.setup and args.csv==_ap.get_default("csv") and "csv" in SETUP: CSV=SETUP["csv"]
+if args.setup and args.out==_ap.get_default("out"):                   # never write a non-Li&Tong fit over the shared master
+    args.out=os.path.splitext(os.path.basename(args.setup))[0]+"_master.xlsx"
+L=_S("L_m",L); REV=_S("REV",REV); Vref=_S("Vref",Vref)
+if "inj_pv" in SETUP: INJPV=float(SETUP["inj_pv"]); T0=INJPV*(L/Vref)
+elif "T0_h" in SETUP: T0=float(SETUP["T0_h"]); INJPV=T0/(L/Vref)
+THETA.update(_S("theta",{})); HAM.update(_S("hamaker",{})); KR_MED.update(_S("kr_seed",{}))
+DP=_S("grain_d_m",DP); TK=_S("T_K",TK); MU=_S("mu_Pa_s",MU); RHO_C=_S("rho_colloid",RHO_C); RHO_F=_S("rho_fluid",RHO_F)
+TOTAL_PV=float(_S("total_pv",10.0)); TOTAL_PV_COL=_S("total_pv_by_col",{})
+DL_SPEC=_S("detection_limit",{"log10":-6.0})     # rule 2C; Li & Tong: 1e-6 (inert -- non-detects already carried at QL/2 as BTEC_ND)
+RS_ANCHOR=_S("rs_anchor","favfit")               # favfit: FAVFIT / favorable RP seed / TE; te: TE x 0.77 only
+RS_BAND=args.rs_band if args.rs_band is not None else float(_S("rs_band",2.0))
+DROP_IS=_S("drop_IS_le",1.0)                     # Li & Tong drop IS <= 1 mM; null keeps every column
+BT_MULT=2.0                                      # rule 3: BTEC weights x2 (plateau 40, tail level 6, tail slope 32)
+SDMAP={}
+if _S("sd_csv"):
+    for _r in csv.DictReader(open(_S("sd_csv"))):
+        if _r['sd_log10'] not in ('','nan'): SDMAP[(_r['col'],_r['curve'],round(float(_r['x']),5))]=float(_r['sd_log10'])
 def TE_rs(size_um,vel,med):
     dc=size_um*1e-6;U=vel/DAY;th=THETA[med];Ui=U*th;gam=(1-th)**(1/3);Hm=HAM[med]
     As=2*(1-gam**5)/(2-3*gam+3*gam**5-2*gam**6);D=kB*TK/(6*np.pi*MU*(dc/2))
@@ -98,6 +141,7 @@ FAVFIT={("glass",0.5,4.0):45.3,("glass",1.1,4.0):30.0,("glass",2.0,8.0):15.2,("g
         ("quartz",0.5,8.0):55.0,("quartz",1.1,2.0):111.5,("quartz",1.1,4.0):61.7,("quartz",1.1,8.0):40.7}  # quartz 0.5/8 anchor = O favorable r_s (56.7 at corrected C0 8.2e6; ~unchanged from 56.9 -- r_s set by RP slope, C0-independent)
 SEED_CQL={("glass",0.2,4.0):49.0,("glass",0.1,8.0):62.4,("glass",0.2,8.0):39.1}  # favorable RP-slope seed, c<QL (no full fit)
 def seed_rs(med,size,vel):
+    if RS_ANCHOR=="te": return TE_rs(size,vel,med),"TE"
     k=(med,sizeclass(size),vel)
     if k in FAVFIT: return FAVFIT[k],"fav"
     if k in SEED_CQL: return SEED_CQL[k],"favRP"
@@ -182,7 +226,7 @@ rows=list(csv.DictReader(open(CSV)))
 # instead of fitting a partial dataset in silence. A genuinely smaller, deliberate working set belongs
 # under its own filename, never this shared path.
 _srcs=set(r['source'] for r in rows)
-if not (len(rows)>=1200 and 'Li' in _srcs and 'Tong' in _srcs):
+if (not args.setup) and not (len(rows)>=1200 and 'Li' in _srcs and 'Tong' in _srcs):
     _msg=(f"CSV at {CSV!r} has {len(rows)} rows, sources={sorted(_srcs)}. This project's master has ~1529 rows from both "
           "'Li' and 'Tong'; a smaller or single-source file at the shared path once meant the master had been silently "
           "overwritten by a working subset (2026-08-29, Records/CLAUDE.md), so the default is to refuse. "
@@ -199,6 +243,7 @@ cols=collections.defaultdict(lambda:{"BTEC":[],"RP":[]}); meta={}
 # cutoff (>=4.5, extract_tidy_data.py) sits inside the tail_level/tail_slope window (pv>4.2) this script
 # already scores, so they just extend the tail with real points instead of leaving it short.
 for r in rows:
+    if args.no_nd and r['curve']=='BTEC_ND': continue
     curve='BTEC' if r['curve']=='BTEC_ND' else r['curve']
     k=(r['source'],r['medium'],r['workbook_col']); cols[k][curve].append((float(r['x']),float(r['value'])))
     meta[k]=dict(medium=r['medium'],chem=r['chemistry'],size=float(r['colloid_um']),vel=float(r['velocity_mday']),
@@ -206,34 +251,79 @@ for r in rows:
 for k in cols:
     for cu in ("BTEC","RP"): cols[k][cu]=np.array(sorted(cols[k][cu])) if cols[k][cu] else np.zeros((0,2))
 # ---- fit one unfavorable column ----
-def fit_col(k,nin_override='auto'):
+# v1.2 OBJECTIVE (N.W., Oct-Dec 2026; adopted 2026-12-17 by N.W. & W.P.J.). The five blocks and the base weights are
+# those of v1.1; four rules make the fit robust to data unlike Li & Tong (natural sediments, averaged replicates,
+# non-detects). They were developed on Central Sands, DA001 and 5.7 um data and checked on Li & Tong.
+#   rule 1  plateau scored POINTWISE over 1.2-4 PV: (W_PLAT/sqrt n) sign(e) max(0,|e|-tol_i),
+#           tol_i = max(0.25 dex, replicate SD of that point when the data set supplies one).
+#   rule 2C BTEC data at/below the detection limit are scored at DL/2; the tail-slope target uses them.
+#   rule 3  BTEC weights x2: plateau 40, tail level 6, tail slope 32.
+#   rule 4  RP-shape residual = slope error x depth span of that segment (log units); W_SHAPE stays 2.5.
+# r_s: constrained within x RS_BAND of its anchor (favorable fit, favorable RP seed, or 0.77 x TE) -- the accuracy of
+# the anchor, not a free parameter (W.P.J., 2026-12-17). RS_BAND = 1 reproduces v1.1's pinned r_s.
+# Multistart: 3 seeds x 3 r_s starts (pin/1.5, pin, 1.5 pin), max_nfev 120 (N.W.).
+LOG2=np.log10(2.0)
+def _spans(x,nin):
+    if nin is None: h=len(x)//2; return float(x[h]-x[0]),float(x[-1]-x[h])
+    return float(x[nin-1]-x[0]),float(x[-1]-x[nin-1])
+def dl_log(k):
+    s=DL_SPEC; m=meta[k]
+    if "count_per_mL" in s: return float(np.log10(s["count_per_mL"]/m['C0']))
+    if "by_size" in s: return float(s["by_size"][f"{m['size']:g}"])
+    return float(s.get("log10",-6.0))
+def build(k,nin):
+    """Everything the objective needs for column k (data prep, rules 1/2C/4 targets) + the residual function."""
     m=meta[k]; bt=cols[k]['BTEC']; rp=cols[k]['RP']
     if len(bt)<3 or len(rp)<3: return None
     med=m['medium'];size=m['size'];vel=m['vel'];C0=m['C0'];theta=THETA[med];V_MS=vel/DAY;eng=Eng(vel);krs=np.log10(KR_MED[med])
-    logK=np.log10(REV*T0*theta*C0*Vref); rs0,src=seed_rs(med,size,vel); kk=rs0*V_MS   # r_s FIXED at favorable anchor
-    bt=bt.copy(); bt[:,1]=np.maximum(bt[:,1],-6.0)   # -6 = detection floor for log10 C/C0 (W.P.J.)
-    pv=bt[:,0];lc=bt[:,1];rx=rp[:,0];rlog=rp[:,1]
-    branch=rp_branch(rlog)                       # this COLUMN's own two-point classification
+    logK=np.log10(REV*T0*theta*C0*Vref); rs0,src=seed_rs(med,size,vel)
+    bt=bt.copy(); bt[:,1]=np.maximum(bt[:,1],-6.0)   # -6 = numerical floor for log10 C/C0 (W.P.J.)
+    pv=bt[:,0];lraw=bt[:,1].copy();rx=rp[:,0];rlog=rp[:,1]
+    DL=dl_log(k); lc=lraw.copy(); lc[lc<=DL]=DL-LOG2                         # rule 2C
+    si,so=sl(rx,rlog,nin); spans=np.array(_spans(rx,nin))                    # rule 4 spans
+    wm=(pv>1.2)&(pv<4.0); nw=int(wm.sum())
+    tol=np.full(nw,PLAT_TOL)
+    if SDMAP: tol=np.maximum(PLAT_TOL,np.array([SDMAP.get((k[2],'BTEC',round(float(x),5)),0.0) for x in pv[wm]]))   # rule 1 tolerance
+    dmean=float(lc.mean()); tm=pv>4.2; sld=ts(pv,lc); tpv=float(TOTAL_PV_COL.get(k[2],TOTAL_PV))
+    def resid_r(r):
+        rl=np.interp(rx,r['x'],np.maximum(r['rp'],1e-300))/V_MS;lS=logK+np.log10(np.maximum(rl,1e-300))
+        rpx=W_RP*(lS-rlog);sm,sn=sl(rx,lS,nin);shp=W_SHAPE*np.array([sm-si,sn-so])*spans
+        if nw:
+            e=np.log10(np.maximum(np.interp(pv[wm],r['tp'],r['C']),1e-6))-lc[wm]
+            pl=(BT_MULT*W_PLAT/np.sqrt(nw))*np.sign(e)*np.maximum(0.,np.abs(e)-tol)                 # rule 1 (x rule 3)
+        else:
+            dev=float(np.mean(np.log10(np.maximum(np.interp(pv,r['tp'],r['C']),1e-6))))-dmean
+            pl=BT_MULT*W_PLAT*np.array([np.sign(dev)*max(0.,abs(dev)-PLAT_TOL)])
+        tl=BT_MULT*W_TAIL*(np.log10(np.maximum(np.interp(pv[tm],r['tp'],r['C']),1e-6))-lc[tm]) if tm.sum() else np.array([0.])
+        slm=ts(r['tp'],np.log10(np.maximum(r['C'],1e-6)));tsl=BT_MULT*W_TSLOPE*np.array([slm-sld if sld==sld else 0.])
+        return np.concatenate([rpx,shp,pl,tl,tsl])
+    def run(rs,a_s,am,fx,krr): return eng.run(rs*V_MS,a_s,am,fx,krr,tot=tpv)
+    return dict(resid_r=resid_r,run=run,rs0=rs0,src=src,krs=krs,logK=logK,V_MS=V_MS,pv=pv,lraw=lraw,rx=rx,rlog=rlog,
+                nw=nw,tm=tm,DL=DL,tpv=tpv,bt=bt,rp=rp,eng=eng)
+def fit_col(k,nin_override='auto'):
+    rp=cols[k]['RP']
+    if len(cols[k]['BTEC'])<3 or len(rp)<3: return None
+    branch=rp_branch(rp[:,1])                    # this COLUMN's own two-point classification
     if nin_override=='auto': nin=NIN_PEAKED if branch=='peaked' else None
     else: nin=nin_override                       # condition-level majority window (see condition_branch)
-    si,so=sl(rx,rlog,nin)
-    wm=(pv>1.2)&(pv<4.0);pvw=pv[wm] if wm.sum() else pv;dmean=float(lc[wm].mean()) if wm.sum() else float(lc.mean());tm=pv>4.2;sld=ts(pv,lc)
-    def resid(p):
-        a_s=1-10**p[0];am=10**p[1];fx=10**p[2];krr=10**p[3];r=eng.run(kk,a_s,am,fx,krr)
-        rl=np.interp(rx,r['x'],np.maximum(r['rp'],1e-300))/V_MS;lS=logK+np.log10(np.maximum(rl,1e-300))
-        rpx=W_RP*(lS-rlog);sm,sn=sl(rx,lS,nin);shp=W_SHAPE*np.array([sm-si,sn-so])
-        mlog=np.mean(np.log10(np.maximum(np.interp(pvw,r['tp'],r['C']),1e-6)));dev=mlog-dmean;pl=W_PLAT*np.array([np.sign(dev)*max(0.,abs(dev)-PLAT_TOL)])  # plateau: mean-log target over 1.2-4 PV, +-PLAT_TOL tolerance
-        tl=W_TAIL*(np.log10(np.maximum(np.interp(pv[tm],r['tp'],r['C']),1e-6))-lc[tm]) if tm.sum() else np.array([0.])
-        slm=ts(r['tp'],np.log10(np.maximum(r['C'],1e-6)));tsl=W_TSLOPE*np.array([slm-sld if sld==sld else 0.])
-        return np.concatenate([rpx,shp,pl,tl,tsl])
-    # 2026-11-02 (W.P.J.): bounds WIDENED -- alpha_m lower 10^-3.3 -> 1e-6, k_r lower 1e-6 -> 1e-9 /s, after five glass columns railed under the all-colloid RP (Records/rp_mobile_inclusion.md)
+    B=build(k,nin); rs0=B['rs0']; krs=B['krs']; band=RS_BAND>1.0
+    # 2026-11-02 (W.P.J.): bounds WIDENED -- alpha_m lower 10^-3.3 -> 1e-6, k_r lower 1e-6 -> 1e-9 /s (Records/rp_mobile_inclusion.md)
     lo=[-3.3,-6.0,np.log10(1e-4),np.log10(1e-9)];hi=[np.log10(1-1e-4),np.log10(.999),np.log10(1.0),np.log10(.1)]
+    seeds=[[-1.5,-1.,np.log10(.005),krs],[-.5,-.3,np.log10(.02),krs],[-2.3,-1.5,np.log10(.001),krs-0.5]]
+    if band:
+        lo=[np.log10(rs0/RS_BAND)]+lo; hi=[np.log10(rs0*RS_BAND)]+hi
+        starts=[[np.log10(rs0*f)]+s for f in (1/1.5,1.0,1.5) for s in seeds]
+        dec=lambda p:(10**p[0],1-10**p[1],10**p[2],10**p[3],10**p[4])
+    else:
+        starts=seeds; dec=lambda p:(rs0,1-10**p[0],10**p[1],10**p[2],10**p[3])
+    resid=lambda p: B['resid_r'](B['run'](*dec(p)))
     best=None
-    for s0 in [[-1.5,-1.,np.log10(.005),krs],[-.5,-.3,np.log10(.02),krs],[-2.3,-1.5,np.log10(.001),krs-0.5]]:
-        rr=least_squares(resid,s0,bounds=(lo,hi),max_nfev=80)
+    for s0 in starts:
+        rr=least_squares(resid,np.clip(s0,np.array(lo)+1e-9,np.array(hi)-1e-9),bounds=(lo,hi),max_nfev=args.maxnfev)
         if best is None or rr.cost<best.cost: best=rr
-    a_s=1-10**best.x[0];am=10**best.x[1];fx=10**best.x[2];krf=10**best.x[3];rsf=rs0;kr_pv=krf*(L/eng.v);kr_s=krf
-    r1=eng.run(kk,a_s,am,fx,krf)
+    rsf,a_s,am,fx,krf=dec(best.x); eng=B['eng']; kr_pv=krf*(L/eng.v);kr_s=krf
+    rs_at=("" if not band else ("upper" if best.x[0]>hi[0]-1e-3 else ("lower" if best.x[0]<lo[0]+1e-3 else "")))
+    r1=B['run'](rsf,a_s,am,fx,krf); logK=B['logK']; V_MS=B['V_MS']; rx=B['rx']; rlog=B['rlog']; pv=B['pv']; lc=B['lraw']
     # model curves for plotting
     idx=np.linspace(0,len(r1['tp'])-1,90).astype(int)
     btf=np.column_stack([r1['tp'][idx],np.log10(np.maximum(r1['C'][idx],1e-6))])
@@ -245,15 +335,15 @@ def fit_col(k,nin_override='auto'):
     lSf=logK+np.log10(np.maximum(r1['rp']/V_MS,1e-300)); _im=int(np.argmax(lSf))
     pk_m=float(r1['x'][_im]*100) if _im>0 else 0.0
     _id=int(np.argmax(rlog)); pk_d=float(rx[_id]*100) if _id>0 else 0.0
-    v=resid(best.x); n1=len(rx); ntl=int(tm.sum()) if tm.sum() else 1
-    hh=lambda a:0.5*float(np.sum(np.asarray(a)**2))
-    blk=dict(rp_level=hh(v[:n1]),rp_shape=hh(v[n1:n1+2]),plateau=hh(v[n1+2:n1+3]),
-             tail_level=hh(v[n1+3:n1+3+ntl]),tail_slope=hh(v[n1+3+ntl:]))
-    return dict(rs=rsf,rs_seed=rs0,seed_src=src,a_s=a_s,a_m=am,fx=fx,kr_pv=kr_pv,kr_s=kr_s,cost=float(best.cost),
-                rpRMS=rpRMS,btRMS=btRMS,bt_exp=bt,rp_exp=rp,bt_fit=btf,rp_fit=rpf,
+    v=B['resid_r'](r1); n1=len(rx); npl=B['nw'] if B['nw'] else 1; ntl=int(B['tm'].sum()) if B['tm'].sum() else 1
+    hh=lambda a:0.5*float(np.sum(np.asarray(a)**2)); i0=n1+2
+    blk=dict(rp_level=hh(v[:n1]),rp_shape=hh(v[n1:i0]),plateau=hh(v[i0:i0+npl]),
+             tail_level=hh(v[i0+npl:i0+npl+ntl]),tail_slope=hh(v[i0+npl+ntl:]))
+    return dict(rs=rsf,rs_seed=rs0,seed_src=B['src'],rs_at=rs_at,a_s=a_s,a_m=am,fx=fx,kr_pv=kr_pv,kr_s=kr_s,cost=float(best.cost),
+                rpRMS=rpRMS,btRMS=btRMS,bt_exp=B['bt'],rp_exp=B['rp'],bt_fit=btf,rp_fit=rpf,DL=B['DL'],
                 branch=branch,nin=(nin if nin else 0),pk_m=pk_m,pk_d=pk_d,**blk)
 # ---- fit all unfavorable (drop IS<=1 mM: retention gradient below model resolution, W.P.J.) ----
-unf=[k for k,mm in meta.items() if mm['chem']=='unfavorable' and not (mm['IS'] is not None and mm['IS']<=1.0)]
+unf=[k for k,mm in meta.items() if mm['chem']=='unfavorable' and not (DROP_IS is not None and mm['IS'] is not None and mm['IS']<=DROP_IS)]
 CHECK=None
 if args.check:
     want=[tuple(t.strip().split(".",1)) for t in args.check.split(",") if t.strip()]
@@ -278,14 +368,48 @@ for key,ks in _grp.items():
     if len(set(colbr[k] for k in ks))>1:
         print(f"  NOTE replicates disagree: {key} -> columns "
               f"{{{', '.join(f'{k[2]}:{colbr[k]}' for k in sorted(ks,key=lambda z:z[2]))}}} ; majority = {b}")
-res={}
-for k in unf:
+def _cnin(k):
     mm=meta[k]; key=(k[0],mm['medium'],mm['size'],mm['vel'],mm['IS'])
-    if key not in cbr: continue
-    nin=NIN_PEAKED if cbr[key]=='peaked' else None
+    return key, (None if key not in cbr else (NIN_PEAKED if cbr[key]=='peaked' else None))
+# ---- v1.2 VERIFICATION: evaluate the objective at stored parameters (e.g. N.W.'s fits/*.json) and stop ----
+if args.eval_json:
+    ref=json.load(open(args.eval_json)); tot_now=tot_ref=0.; nmax=0.; FP=[]
+    for k in unf:
+        key,nin=_cnin(k)
+        if key not in cbr: continue
+        rec=ref.get('|'.join(k)+'|IHOP') or ref.get(k[2]+'|IHOP')
+        if rec is None: continue
+        q=rec['pars']; B=build(k,nin); r=B['run'](q['r_s'],q['a_s'],q['a_m'],q['f_x'],q['k_r'])
+        c=0.5*float(np.sum(B['resid_r'](r)**2)); tot_now+=c; tot_ref+=rec['cost']; nmax=max(nmax,abs(c-rec['cost']))
+        lS=B['logK']+np.log10(np.maximum(np.interp(B['rx'],r['x'],r['rp'])/B['V_MS'],1e-300)); e1=lS[0]-B['rlog'][0]
+        rpr=float(np.sqrt(np.mean((lS-B['rlog'])**2))); FP.append(dict(col=f"{k[0]}.{k[2]}",branch=cbr[key],e1=float(e1),rprms=rpr,cost=c))
+        print(f"  {k[0]}.{k[2]:8s} cost now {c:10.4f}  stored {rec['cost']:10.4f}  diff {c-rec['cost']:+.2e}   RP pt1 err {e1:+.3f}  RP RMS {rpr:.3f}")
+    print(f"TOTAL now {tot_now:.4f} stored {tot_ref:.4f}; max |diff| {nmax:.2e}")
+    if args.save_json: json.dump(FP,open(args.save_json,'w'))
+    sys.exit(0)
+if args.only:
+    _want={tuple(t.strip().split(".",1)) for t in args.only.split(",") if t.strip()}
+    _keys={_cnin(k)[0] for k in unf if (k[0],k[2]) in _want}
+    unf=[k for k in unf if _cnin(k)[0] in _keys]
+def _fit1(k):
+    key,nin=_cnin(k)
+    if key not in cbr: return k,None
     v=fit_col(k,nin_override=nin)
-    if v: v['cond_branch']=cbr[key]; res[k]=v
-print(f"fitted {len(res)}/{len(unf)} unfavorable columns")
+    if v: v['cond_branch']=cbr[key]
+    return k,v
+res={}
+if args.workers>1:
+    import multiprocessing as _mp
+    with _mp.Pool(args.workers) as _pl:
+        for k,v in _pl.imap_unordered(_fit1,unf):
+            if v: res[k]=v; print(f"  {k[0]}.{k[2]} cost {v['cost']:.3f} r_s {v['rs']:.1f} (pin {v['rs_seed']:.1f}{', '+v['rs_at'] if v['rs_at'] else ''})")
+else:
+    for k in unf:
+        k,v=_fit1(k)
+        if v: res[k]=v; print(f"  {k[0]}.{k[2]} cost {v['cost']:.3f} r_s {v['rs']:.1f} (pin {v['rs_seed']:.1f}{', '+v['rs_at'] if v['rs_at'] else ''})")
+print(f"fitted {len(res)}/{len(unf)} unfavorable columns; total cost {sum(v['cost'] for v in res.values()):.3f}")
+if args.save_json:
+    json.dump({'|'.join(k):{kk:(vv.tolist() if hasattr(vv,'tolist') else vv) for kk,vv in v.items()} for k,v in res.items()},open(args.save_json,'w'))
 # ================= --check: compare to the archived master and stop =================
 if CHECK is not None:
     """GOLDEN-VALUE CHECK (2026-09-22). Compares this engine's fit of a few published columns with the archived
@@ -298,13 +422,14 @@ if CHECK is not None:
     mws=openpyxl.load_workbook(args.master,data_only=True)["Per-column fits"]
     H=[c.value for c in mws[1]]; ref={}
     for row in mws.iter_rows(min_row=2,values_only=True):
-        if row and row[0] in ("Li","Tong"): ref[(row[0],row[1])]=dict(zip(H,row))
+        if row and row[0]: ref[(row[0],row[1])]=dict(zip(H,row))
     bad=0
     for k in CHECK:
         d=res.get(k); m=ref.get((k[0],k[2]))
         if d is None or m is None: print(f"  {k[0]}.{k[2]}: MISSING ({'fit' if d is None else 'master row'})"); bad+=1; continue
         dex=lambda a,b: abs(np.log10(max(float(f"{a:.4g}"),1e-300))-np.log10(max(b,1e-300)))   # master stores 4 dp (a_s) / 4 sig. fig. (a_m, f_x, since 2026-11-02)
-        rows_=[("alpha_s",d['a_s'],m['alpha_s'],dex(d['a_s'],m['alpha_s']),TOL_DEX,"dex"),
+        rows_=[("r_s",d['rs'],m['r_s (/m, fitted)'],dex(d['rs'],m['r_s (/m, fitted)']),TOL_DEX,"dex"),
+               ("alpha_s",d['a_s'],m['alpha_s'],dex(d['a_s'],m['alpha_s']),TOL_DEX,"dex"),
                ("alpha_m",d['a_m'],m['alpha_m'],dex(d['a_m'],m['alpha_m']),TOL_DEX,"dex"),
                ("f_x",d['fx'],m['f_x'],dex(d['fx'],m['f_x']),TOL_DEX,"dex"),
                ("RP RMS",d['rpRMS'],m['RP RMS (log)'],abs(d['rpRMS']-m['RP RMS (log)']),TOL_RMS,"abs"),
@@ -324,8 +449,8 @@ def hdr(ws,r,vals):
     for j,v in enumerate(vals,1): c=ws.cell(r,j,v); c.font=Bf
 # ---- Master table (per author-condition) ----
 ms=wb.create_sheet("Master table")
-ms.cell(1,1,"Unfavorable master table -- Serial-3 interception-history fits (one row per study x condition; replicates averaged over columns; r_s FIXED at favorable anchor)").font=Bf
-MHDR=["study","column(s)","medium","size (um)","IS (mM)","v (m/day)","r_s (/m, fixed)","alpha_s","alpha_m","f_x","k_r (/s)","RP branch (measured)","inlet pts scored"]
+ms.cell(1,1,f"Unfavorable master table -- Serial-3 interception-history fits (one row per study x condition; replicates averaged over columns; r_s within x{RS_BAND:g} of its anchor; objective rules 1, 2C, 3, 4 -- v1.2)").font=Bf
+MHDR=["study","column(s)","medium","size (um)","IS (mM)","v (m/day)","r_s (/m, anchor)","r_s (/m, fitted)","alpha_s","alpha_m","f_x","k_r (/s)","RP branch (measured)","inlet pts scored"]
 hdr(ms,3,MHDR)
 byrow=collections.defaultdict(list)
 for k in res: mm=meta[k]; byrow[(k[0],mm['medium'],mm['size'],mm['vel'],mm['IS'])].append(k)
@@ -335,7 +460,7 @@ for key in sorted(byrow, key=lambda t:(t[1],t[2],t[3],(t[4] or 0),t[0])):
     def mean(f): return float(np.mean([res[k][f] for k in ks]))
     letters="/".join(k[2] for k in ks)
     rsv=res[ks[0]]['rs_seed']; ssrc=res[ks[0]]['seed_src']; rstxt=f"{rsv:.1f}{'*' if ssrc=='TE' else ''}"
-    vals=[src,letters,med,sz,(IS if IS is not None else ""),vel,rstxt,round(mean('a_s'),4),
+    vals=[src,letters,med,sz,(IS if IS is not None else ""),vel,rstxt,round(mean('rs'),1),round(mean('a_s'),4),
           float(f"{mean('a_m'):.4g}"),float(f"{mean('fx'):.4g}"),   # 2026-11-02: 4 significant figures -- with the widened bounds alpha_m can fall below 1e-4, which fixed-dp rounding stored as 0
 float(f"{mean('kr_s'):.3e}"),
           res[ks[0]]['cond_branch'],(res[ks[0]]['nin'] or 'half')]
@@ -346,11 +471,11 @@ ms.cell(rr+1,1,"r_s held FIXED at the favorable interception rate (chemistry-ind
 for col,w in zip("ABCDEFGHIJKLM",[7,11,7,8,8,9,13,9,9,9,10,20,16]): ms.column_dimensions[col].width=w
 # ---- Per-column fits ----
 pc=wb.create_sheet("Per-column fits")
-hdr(pc,1,["study","column","medium","size (um)","IS (mM)","v (m/day)","r_s (/m, fixed)","r_s source","alpha_s","alpha_m","f_x","k_r (/s)","RP RMS (log)","shelf+tail RMS (log)","branch (this column)","branch (condition)","inlet pts scored"])
+hdr(pc,1,["study","column","medium","size (um)","IS (mM)","v (m/day)","r_s (/m, fitted)","r_s (/m, anchor)","r_s at bound","r_s source","alpha_s","alpha_m","f_x","k_r (/s)","RP RMS (log)","shelf+tail RMS (log)","branch (this column)","branch (condition)","inlet pts scored"])
 prr=2
 for key,k in sorted(percol, key=lambda t:(t[0][1],t[0][2],t[0][3],(t[0][4] or 0),t[0][0],t[1][2])):
     src,med,sz,vel,IS=key; d=res[k]
-    row=[src,k[2],med,sz,(IS if IS is not None else ""),vel,round(d['rs'],1),d['seed_src'],round(d['a_s'],4),float(f"{d['a_m']:.4g}"),
+    row=[src,k[2],med,sz,(IS if IS is not None else ""),vel,round(d['rs'],1),round(d['rs_seed'],1),d['rs_at'],d['seed_src'],round(d['a_s'],4),float(f"{d['a_m']:.4g}"),
          float(f"{d['fx']:.4g}"),float(f"{d['kr_s']:.3e}"),round(d['rpRMS'],3),round(d['btRMS'],3),
          d['branch'],d['cond_branch'],(d['nin'] or 'half')]
     for j,v in enumerate(row,1): pc.cell(prr,j,v)

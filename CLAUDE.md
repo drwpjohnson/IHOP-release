@@ -32,14 +32,19 @@ this guards against; a crash is the easy case.
   `Records/rp_mobile_inclusion.md`) and the injection-window *snapshot* of Johnson et al. 2018 eq. 4. Every
   engine asserts mass balance (injected = eluted + everything still in the column); if that assert fires, the
   RP or the effluent bookkeeping has been broken.
-- **r_s is pinned**, not fitted, to the favorable-condition anchor for the same medium / size class / velocity
-  (`FAVFIT` in `unfav_master_fit.py`). New media or sizes need their own anchor or the Tufenkji–Elimelech
-  fallback the script already provides.
+- **r_s is constrained within ×2 of its anchor** (v1.2; it was pinned in v1.0–v1.1): the favorable-condition fit
+  for the same medium / size class / velocity (`FAVFIT` in `unfav_master_fit.py`), or 0.77 × Tufenkji–Elimelech
+  where no favorable data exist (`"rs_anchor": "te"` in a setup file). The ×2 band is the accuracy of the anchor,
+  not a free parameter. `--rs-band 1` restores the pinned r_s.
+- **The v1.2 objective** adds four rules to the five weighted blocks: pointwise plateau with tolerance
+  max(0.25, replicate SD), BTEC data at/below the detection limit scored at DL/2, BTEC weights ×2, and an RP-shape
+  residual scaled by the segment's depth span (`Records/v12_fitting_update.md`). The WRR 2026 numbers come from
+  v1.1 (tag `v1.1-wrr-revision`, Zenodo 10.5281/zenodo.25168105); this version does not reproduce them.
 - **The objective** (five weighted blocks, `W_RP, W_SHAPE, W_PLAT, W_TAIL, W_TSLOPE`), the plateau tolerance,
-  the −6 log₁₀ BTEC floor, the `IS ≤ 1 mM` exclusion, and the **branch-aware RP-shape window** (`rp_branch`,
+  the −6 log₁₀ BTEC floor, the `IS ≤ 1 mM` exclusion (Li & Tong only; `drop_IS_le` in a setup), and the **branch-aware RP-shape window** (`rp_branch`,
   `condition_branch`, `NIN_PEAKED`) are method choices with their reasons in `Records/`. Change them only
   deliberately, and write down why.
-- **v_ns = 0.05·v** is pinned. IHOP has **four fitted parameters**: α_s, α_m, f_x and **k_r**. k_r is necessary
+- **v_ns = 0.05·v** is pinned. IHOP has **four fitted parameters**: α_s, α_m, f_x and **k_r** (plus r_s within its ×2 accuracy, v1.2). k_r is necessary
   in glass beads and nearly dispensable in quartz sand (Table SI-6); a per-column k_r on its 1e-9 /s lower bound
   means "effectively zero", not a measured value (`Records/kr_trend_analysis.md`).
 

@@ -1,0 +1,25 @@
+{
+ "_about": "Central Sands A+B averages (Rasmuson et al., EST 2019); N.W. cs_setup.py. Open data questions: Natural Seds/04_data_sets_and_setups.md",
+ "csv": "../Data/CentralSands_avg_tidy.csv",
+ "T0_h": 3.6,
+ "theta": {
+  "centralsands": 0.32
+ },
+ "grain_d_m": 0.000195,
+ "hamaker": {
+  "centralsands": 1.96e-20
+ },
+ "kr_seed": {
+  "centralsands": 1.87e-05
+ },
+ "detection_limit": {
+  "by_size": {
+   "0.1": -4.0,
+   "1": -4.3,
+   "4.2": -3.7
+  }
+ },
+ "sd_csv": "../Data/CentralSands_avg_sd.csv",
+ "rs_anchor": "te",
+ "drop_IS_le": null
+}

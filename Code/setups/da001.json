@@ -1,0 +1,22 @@
+{
+ "_about": "Tong, Camesano & Johnson (EST 2005b), DA001 in quartz, 8 C; data from N.W.'s workbook (rounded 4-5 dp)",
+ "csv": "../Data/Tong2005b_DA001_tidy.csv",
+ "inj_pv": 3.1940025641025644,
+ "theta": {
+  "quartz": 0.36
+ },
+ "grain_d_m": 0.00051,
+ "T_K": 281.15,
+ "mu_Pa_s": 0.001386,
+ "rho_colloid": 1060.0,
+ "rho_fluid": 999.85,
+ "total_pv": 10.6,
+ "total_pv_by_col": {
+  "Oct-C3": 18.2
+ },
+ "detection_limit": {
+  "count_per_mL": 2.04
+ },
+ "rs_anchor": "te",
+ "drop_IS_le": null
+}

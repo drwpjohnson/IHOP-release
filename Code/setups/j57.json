@@ -1,0 +1,10 @@
+{
+ "_about": "Johnson, Li & Assemi (AWR 2007), 5.7 um CML in glass beads; replicate means of log10",
+ "csv": "../Data/JLA2007_5.7um_tidy.csv",
+ "grain_d_m": 0.0003585,
+ "detection_limit": {
+  "log10": -6.0
+ },
+ "rs_anchor": "te",
+ "drop_IS_le": null
+}

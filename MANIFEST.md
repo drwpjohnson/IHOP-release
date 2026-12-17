@@ -1,6 +1,6 @@
 # Deposit manifest
 
-Built 2026-12-13 by `Code/build_release.py`.
+Built 2026-12-17 by `Code/build_release.py`.
 
 **This deposit is a curated subset of a larger private research repository.** It contains the code,
 data and methods records needed to reproduce the figures, tables and claims of the accompanying
@@ -16,7 +16,7 @@ gives the reasoning for each call (records).
 ## Contents
 
 - `Code/` — 39 scripts, the reproducer chain for the paper.
-- `Records/` — 13 methods and decision records.
+- `Records/` — 14 methods and decision records.
 - `Data/` — the tidy experimental dataset, its extractor, and its README. **The experimental data are
   digitized from previously published experiments (Li et al.; Li and Johnson; Tong and Johnson); this
   is a compilation, not a new dataset. Cite the original papers for the measurements.**

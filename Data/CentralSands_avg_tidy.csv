@@ -1,0 +1,271 @@
+source,medium,colloid_um,velocity_mday,IS_mM,chemistry,condition_id,curve,x,x_type,value,C0_per_mL,column_role,workbook_tab,workbook_col
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.06944,PV,-4.5839,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.13889,PV,-4.6656,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.20833,PV,-4.6563,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.27778,PV,-4.5386,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.34722,PV,-4.5991,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.41667,PV,-4.6208,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.48611,PV,-4.7668,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.55556,PV,-4.6279,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.625,PV,-4.6554,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.69444,PV,-4.5227,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.76389,PV,-4.4533,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.83333,PV,-4.3461,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.90278,PV,-4.3327,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,0.97222,PV,-4.262,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.04167,PV,-4.1184,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.11111,PV,-4.22,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.18056,PV,-4.5011,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.25,PV,-4.3948,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.31944,PV,-3.9319,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.38889,PV,-4.3844,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.45833,PV,-4.2779,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.52778,PV,-4.3998,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.59722,PV,-4.3495,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.66667,PV,-4.3209,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.73611,PV,-4.3799,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.80556,PV,-4.4726,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.875,PV,-4.2709,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,1.94444,PV,-4.3748,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.01389,PV,-4.2065,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.08333,PV,-4.3327,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.15278,PV,-4.257,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.22222,PV,-4.2453,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.29167,PV,-4.1472,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.36111,PV,-4.3772,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.43056,PV,-4.4032,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.5,PV,-4.3507,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.56944,PV,-4.1712,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.63889,PV,-4.1311,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.70833,PV,-3.7915,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.77778,PV,-4.0798,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.84722,PV,-3.9989,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.91667,PV,-4.1099,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,2.98611,PV,-3.9571,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.05556,PV,-3.9843,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.125,PV,-3.7393,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.19444,PV,-4.0878,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.26389,PV,-4.0594,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.33333,PV,-3.9438,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.40278,PV,-4.1761,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.47222,PV,-3.8136,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.54167,PV,-3.7186,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.61111,PV,-3.582,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.68056,PV,-3.6021,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.75,PV,-4.0196,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.81944,PV,-4.1097,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.88889,PV,-3.8775,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,3.95833,PV,-4.055,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,4.02778,PV,-4.0602,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,4.09722,PV,-4.1129,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,4.16667,PV,-4.3517,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,4.375,PV,-4.3009,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,4.58333,PV,-4.203,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,4.79167,PV,-4.3872,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,5.0,PV,-4.5196,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,5.20833,PV,-4.6456,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,5.41667,PV,-4.5268,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,5.625,PV,-4.3167,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,5.83333,PV,-4.2747,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,6.04167,PV,-4.2569,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,6.25,PV,-4.1994,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,6.45833,PV,-4.4081,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,6.66667,PV,-4.4564,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,7.08333,PV,-4.5722,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,7.5,PV,-4.4858,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,7.91667,PV,-4.3253,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,8.33333,PV,-4.2001,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,8.75,PV,-4.3887,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,9.16667,PV,-4.3788,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,9.58333,PV,-4.1207,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,BTEC,10.0,PV,-4.3116,5309605.387643694,primary,average A+B,AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,RP,0.01,distance_m,8.3801,5309605.387643694,primary,average A+B (B mapped to A slices),AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,RP,0.03,distance_m,7.4122,5309605.387643694,primary,average A+B (B mapped to A slices),AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,RP,0.05,distance_m,7.4311,5309605.387643694,primary,average A+B (B mapped to A slices),AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,RP,0.07,distance_m,7.4331,5309605.387643694,primary,average A+B (B mapped to A slices),AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,RP,0.09,distance_m,7.1769,5309605.387643694,primary,average A+B (B mapped to A slices),AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,RP,0.11,distance_m,7.1546,5309605.387643694,primary,average A+B (B mapped to A slices),AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,RP,0.13,distance_m,7.0015,5309605.387643694,primary,average A+B (B mapped to A slices),AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,RP,0.15,distance_m,6.8774,5309605.387643694,primary,average A+B (B mapped to A slices),AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,RP,0.17,distance_m,6.8777,5309605.387643694,primary,average A+B (B mapped to A slices),AVG_0.1
+CentralSands,centralsands,0.1,4.0,,unfavorable,CS_0.1um,RP,0.19,distance_m,6.8863,5309605.387643694,primary,average A+B (B mapped to A slices),AVG_0.1
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.06944,PV,-5.3489,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.13889,PV,-4.8049,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.20833,PV,-4.8614,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.27778,PV,-4.958,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.34722,PV,-4.955,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.41667,PV,-5.4224,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.48611,PV,-5.2123,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.55556,PV,-4.7379,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.625,PV,-4.3561,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.69444,PV,-3.6585,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.76389,PV,-3.3509,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.83333,PV,-3.1263,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.90278,PV,-3.056,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,0.97222,PV,-3.0873,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.04167,PV,-3.0457,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.11111,PV,-3.1061,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.18056,PV,-3.2195,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.25,PV,-3.2615,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.31944,PV,-3.1688,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.38889,PV,-3.3243,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.45833,PV,-3.2059,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.52778,PV,-3.309,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.59722,PV,-3.309,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.66667,PV,-3.1913,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.73611,PV,-3.0933,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.80556,PV,-3.1368,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.875,PV,-3.0906,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,1.94444,PV,-3.1528,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.01389,PV,-3.0993,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.08333,PV,-3.1139,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.15278,PV,-3.1066,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.22222,PV,-3.1535,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.29167,PV,-3.1323,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.36111,PV,-3.2101,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.43056,PV,-3.1703,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.5,PV,-3.2017,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.56944,PV,-3.3184,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.63889,PV,-3.4899,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.70833,PV,-3.5571,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.77778,PV,-3.5571,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.84722,PV,-3.6909,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.91667,PV,-3.5174,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,2.98611,PV,-3.4273,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.05556,PV,-3.5248,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.125,PV,-3.4398,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.19444,PV,-3.4052,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.26389,PV,-3.4043,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.33333,PV,-3.3241,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.40278,PV,-3.4072,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.47222,PV,-3.259,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.54167,PV,-3.1862,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.61111,PV,-3.2927,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.68056,PV,-3.3857,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.75,PV,-3.5225,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.81944,PV,-3.3847,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.88889,PV,-3.3739,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,3.95833,PV,-3.8592,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,4.02778,PV,-4.0163,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,4.09722,PV,-4.4206,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,4.16667,PV,-5.0777,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,4.375,PV,-4.7653,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,4.58333,PV,-4.6657,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,4.79167,PV,-4.3624,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,5.0,PV,-4.9039,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,5.20833,PV,-4.6582,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,5.41667,PV,-4.9161,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,5.625,PV,-4.6357,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,5.83333,PV,-4.8255,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,6.04167,PV,-4.4826,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,6.25,PV,-5.5495,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,6.45833,PV,-4.6061,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,6.66667,PV,-4.9039,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,7.08333,PV,-4.8249,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,7.5,PV,-4.8255,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,7.91667,PV,-4.6491,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,8.33333,PV,-4.4821,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,8.75,PV,-4.7022,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,9.16667,PV,-3.9628,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,9.58333,PV,-4.593,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,BTEC,10.0,PV,-4.539,4852002.56228947,primary,average A+B,AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,RP,0.01,distance_m,8.4032,4852002.56228947,primary,average A+B (B mapped to A slices),AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,RP,0.03,distance_m,8.2026,4852002.56228947,primary,average A+B (B mapped to A slices),AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,RP,0.05,distance_m,8.2121,4852002.56228947,primary,average A+B (B mapped to A slices),AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,RP,0.07,distance_m,7.9015,4852002.56228947,primary,average A+B (B mapped to A slices),AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,RP,0.09,distance_m,7.5513,4852002.56228947,primary,average A+B (B mapped to A slices),AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,RP,0.11,distance_m,7.1833,4852002.56228947,primary,average A+B (B mapped to A slices),AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,RP,0.13,distance_m,6.9735,4852002.56228947,primary,average A+B (B mapped to A slices),AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,RP,0.15,distance_m,6.8346,4852002.56228947,primary,average A+B (B mapped to A slices),AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,RP,0.17,distance_m,6.6924,4852002.56228947,primary,average A+B (B mapped to A slices),AVG_1.0
+CentralSands,centralsands,1.0,4.0,,unfavorable,CS_1.0um,RP,0.19,distance_m,6.5009,4852002.56228947,primary,average A+B (B mapped to A slices),AVG_1.0
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.06944,PV,-4.808,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.13889,PV,-5.0,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.20833,PV,-5.23,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.27778,PV,-5.1282,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.34722,PV,-5.404,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.41667,PV,-5.404,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.48611,PV,-6.0,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.55556,PV,-5.23,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.625,PV,-4.46,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.69444,PV,-3.7415,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.76389,PV,-3.4657,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.83333,PV,-3.708,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.90278,PV,-3.5419,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,0.97222,PV,-3.4779,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.04167,PV,-3.398,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.11111,PV,-3.4417,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.18056,PV,-3.8362,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.25,PV,-3.5419,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.31944,PV,-3.4681,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.38889,PV,-3.3235,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.45833,PV,-3.4159,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.52778,PV,-3.3998,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.59722,PV,-3.5939,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.66667,PV,-3.5043,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.73611,PV,-3.4082,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.80556,PV,-3.4935,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.875,PV,-3.3537,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,1.94444,PV,-3.1581,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.01389,PV,-3.2286,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.08333,PV,-3.2835,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.15278,PV,-3.1875,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.22222,PV,-3.0938,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.29167,PV,-3.2195,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.36111,PV,-3.3168,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.43056,PV,-3.2449,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.5,PV,-3.3332,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.56944,PV,-3.2332,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.63889,PV,-3.2314,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.70833,PV,-3.5217,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.77778,PV,-3.1899,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.84722,PV,-3.1321,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.91667,PV,-3.1097,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,2.98611,PV,-3.3447,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.05556,PV,-2.8521,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.125,PV,-2.637,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.19444,PV,-2.8498,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.26389,PV,-3.1536,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.33333,PV,-2.7233,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.40278,PV,-3.239,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.47222,PV,-2.5792,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.54167,PV,-2.3996,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.61111,PV,-2.3077,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.68056,PV,-2.5396,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.75,PV,-2.95,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.81944,PV,-2.9729,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.88889,PV,-2.7622,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,3.95833,PV,-3.1153,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,4.02778,PV,-3.3389,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,4.09722,PV,-3.4385,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,4.16667,PV,-3.4451,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,4.375,PV,-4.206,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,4.58333,PV,-5.23,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,4.79167,PV,-4.5322,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,5.0,PV,-4.634,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,5.20833,PV,-4.634,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,5.41667,PV,-4.46,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,5.625,PV,-5.0,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,5.83333,PV,-5.404,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,6.04167,PV,-5.0,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,6.25,PV,-4.808,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,6.45833,PV,-4.0102,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,6.66667,PV,-4.4909,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,7.08333,PV,-5.23,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,7.5,PV,-4.46,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,7.91667,PV,-4.1842,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,8.33333,PV,-5.404,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,8.75,PV,-4.1842,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,9.16667,PV,-3.8161,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,9.58333,PV,-4.286,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,BTEC,10.0,PV,-4.7415,491977.79659933626,primary,average A+B,AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,RP,0.01,distance_m,7.2111,491977.79659933626,primary,average A+B (B mapped to A slices),AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,RP,0.03,distance_m,7.0786,491977.79659933626,primary,average A+B (B mapped to A slices),AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,RP,0.05,distance_m,7.2018,491977.79659933626,primary,average A+B (B mapped to A slices),AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,RP,0.07,distance_m,7.2575,491977.79659933626,primary,average A+B (B mapped to A slices),AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,RP,0.09,distance_m,7.0393,491977.79659933626,primary,average A+B (B mapped to A slices),AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,RP,0.11,distance_m,6.6627,491977.79659933626,primary,average A+B (B mapped to A slices),AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,RP,0.13,distance_m,6.4436,491977.79659933626,primary,average A+B (B mapped to A slices),AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,RP,0.15,distance_m,6.1164,491977.79659933626,primary,average A+B (B mapped to A slices),AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,RP,0.17,distance_m,5.8968,491977.79659933626,primary,average A+B (B mapped to A slices),AVG_4.2
+CentralSands,centralsands,4.2,4.0,,unfavorable,CS_4.2um,RP,0.19,distance_m,5.8159,491977.79659933626,primary,average A+B (B mapped to A slices),AVG_4.2

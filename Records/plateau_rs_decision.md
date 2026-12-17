@@ -14,6 +14,8 @@ R's recorded `Co = 3.36E5` is the **same bad placeholder** already flagged as ~1
 
 ## 3. r_s stays FIXED — the ±0.25 dex band was explored and REJECTED
 
+> **⚠ SUPERSEDED 2026-12-17 (W.P.J. & N.W.) for v1.2:** r_s is now constrained within ×2 of its anchor — the anchor's accuracy (e.g. the factor-two uncertainty in C0), under objective rules 1, 2C, 3, 4. It halves the first-RP-point error on multiexponential profiles; α_s shifts where r_s moves. See `v12_fitting_update.md`. The text below describes v1.1.
+
 A ±0.25 dex r_s band (factor ~1.8, inside the CFT correlation spread) was tested to fix two things: (a) B/U (Tong quartz 0.5/4/20 and Tong glass 0.5/4/50), where fixed r_s left the plateau low and the RP high; and (b) the steep glass RP inlets. **Rejected because:**
 
 - It dragged **glass BTEC plateaus systematically low** (r_s rose ~+0.25 to chase the RP inlet, dropping the plateau within the tolerance so it wasn't corrected).

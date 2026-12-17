@@ -23,7 +23,7 @@ does not rest on them and a deposit is not a lab notebook.
 
 ---
 
-## INCLUDE — 12 files (11 at v1.0; `rp_mobile_inclusion.md` added for v1.1, 2026-11-03)
+## INCLUDE — 13 files (11 at v1.0; `rp_mobile_inclusion.md` added for v1.1, 2026-11-03; `v12_fitting_update.md` for v1.2, 2026-12-17)
 
 | file | why it ships |
 |---|---|
@@ -37,6 +37,7 @@ does not rest on them and a deposit is not a lab notebook.
 | `kr_trend_analysis.md` | Supports Figures SI-5 and SI-6 (k_r vs size, velocity) and Table SI-6 (k_r necessity). *(v1.0 text said Figures 9 and 10 — renumbered.)* |
 | `fx_trend_analysis.md` | Supports Figure 6 (f_x closure against secondary-minimum depth) and Table 4 (f_x necessity). *(v1.0 text said Figure 8 — renumbered.)* |
 | `rp_mobile_inclusion.md` | **v1.1.** The retention-profile correction: the RP counts every colloid in the excised segment (attached and pore water), which changed every fit and several conclusions between v1.0 and v1.1. A reader comparing the two deposits needs it. |
+| `v12_fitting_update.md` | **v1.2.** The fitting-routine update (objective rules 1, 2C, 3, 4; r_s within ×2 of its anchor; multistart; data-set setups) and its verification against N.W.'s fits on four data sets. |
 | `aplat_plateau_alpha.md` | Defines a_plat, the empirical plateau attachment efficiency used in the trend figures. |
 | `favorable_tail_reality.md` | Supports the favorable-fit tail treatment reported in the favorable fits table. |
 

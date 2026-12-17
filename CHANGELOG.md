@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.2 — fitting routine made robust for other data (2026-12-17)
+
+Developed by N. G. Willis to fit natural-sediment, bacteria and large-colloid data, and checked on Li & Tong. **The kinetic structure is unchanged**; only the fitting routine and its data input changed. Full account and verification: `Records/v12_fitting_update.md`.
+
+- **Objective rules 1, 2C, 3, 4** added to the five weighted blocks: plateau scored pointwise with tolerance max(0.25, replicate SD); BTEC data at/below the detection limit scored at DL/2; BTEC weights ×2; RP-shape residual × segment depth span.
+- **r_s constrained within ×2 of its anchor** (favorable fit or 0.77 × TE), the accuracy of that anchor; it was pinned in v1.1 (`--rs-band 1` restores that). On the 29 Li & Tong columns this halves the first-RP-point error on multiexponential profiles (mean 0.108 → 0.056 log₁₀).
+- **Multistart** 3 seeds × 3 r_s starts, max_nfev 120.
+- **`--setup`** data-set files (`Code/setups/`) and three new tidy data sets in `Data/`: Central Sands (Rasmuson et al. 2019), DA001 bacteria (Tong et al. 2005b), 5.7 µm CML (Johnson, Li & Assemi 2007).
+- New fits: `Manuscript/FigsExcelsUnfav/UnfavorableMaster_v1.2.xlsx` (`--check` compares to it). `UnfavorableMaster.xlsx` keeps the v1.1 fits used by the WRR 2026 paper and by the trend/figure scripts.
+- **Reproducing the WRR 2026 paper: use v1.1** (tag `v1.1-wrr-revision`, https://doi.org/10.5281/zenodo.25168105).
+
 ## v1.1 — WRR revision (staged 2026-11-03, rebuilt 2026-12-13 after review; to be published with the revised manuscript)
 
 **Retention-profile correction (the reason for this version).** In v1.0 the modelled retention profile (RP)
